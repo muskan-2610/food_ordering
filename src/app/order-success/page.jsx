@@ -280,15 +280,14 @@ export default function OrderSuccessPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-10 w-full">
 
             {/* Primary Button: View Order (#132:2647, #45542E) */}
-            <button
-              type="button"
-              onClick={() => setIsDetailsOpen(true)}
+            <Link
+              href="/orders"
               className="w-full sm:w-[362px] h-[64px] sm:h-[74px] rounded-[14px] bg-[#45542E] hover:bg-[#344023] active:scale-[0.98] text-[#FFFDF6] font-normal text-lg sm:text-xl flex items-center justify-center gap-4 transition-all shadow-md select-none"
               style={{ fontFamily: "Playfair Display, Lora, serif" }}
             >
               <span>View Order</span>
               <ArrowRightIcon className="w-5 h-5" />
-            </button>
+            </Link>
 
             {/* Secondary Button: Continue Shopping (#132:2652, #FBF5E9) */}
             <Link
