@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FBF8F1;
+  --foreground: #1C160F;
+
+  /* Savoré Figma Design Tokens */
+  --savore-ivory: #FBF8F1;
+  --savore-cream: #FAF7EF;
+  --savore-beige: #F6F0E1;
+  --savore-sand: #EDE2CE;
+  --savore-card: #FCFAF5;
+  --savore-olive: #263F1B;
+  --savore-olive-dark: #172012;
+  --savore-charcoal: #1C160F;
+  --savore-slate: #282C27;
+  --savore-gold: #C8965B;
+  --savore-gold-light: #D9BB95;
+  --savore-terracotta: #AE5521;
+  --savore-muted: #83867C;
+  --savore-border: rgba(99, 78, 49, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-savore-ivory: var(--savore-ivory);
+  --color-savore-cream: var(--savore-cream);
+  --color-savore-beige: var(--savore-beige);
+  --color-savore-sand: var(--savore-sand);
+  --color-savore-card: var(--savore-card);
+  --color-savore-olive: var(--savore-olive);
+  --color-savore-olive-dark: var(--savore-olive-dark);
+  --color-savore-charcoal: var(--savore-charcoal);
+  --color-savore-slate: var(--savore-slate);
+  --color-savore-gold: var(--savore-gold);
+  --color-savore-gold-light: var(--savore-gold-light);
+  --color-savore-terracotta: var(--savore-terracotta);
+  --color-savore-muted: var(--savore-muted);
+  --color-savore-border: var(--savore-border);
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-handwriting: var(--font-caveat), cursive;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Paper Texture Overlay Utility */
+.paper-texture {
+  background-image: radial-gradient(rgba(197, 162, 118, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle organic card shadow from Figma */
+.shadow-savore {
+  box-shadow: 0 10px 30px -5px rgba(28, 22, 15, 0.08), 0 4px 12px -2px rgba(28, 22, 15, 0.04);
+}
+
+.shadow-savore-lg {
+  box-shadow: 0 20px 45px -10px rgba(28, 22, 15, 0.14), 0 8px 18px -4px rgba(28, 22, 15, 0.06);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F0E1;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8965B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #AE5521;
+}
