@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import { Playfair_Display, Inter, Caveat } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -35,11 +36,15 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-[#FBF8F1] text-[#1C160F] font-sans selection:bg-[#C8965B]/20 selection:text-[#172012]">
         <CartProvider>
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
           <main className="flex-1">
             {children}
           </main>
-          <Footer />
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
         </CartProvider>
       </body>
     </html>

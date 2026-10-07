@@ -1,5 +1,12 @@
-﻿import React, { Suspense } from "react";
+import React, { Suspense } from "react";
 import FoodDetailsClient from "./FoodDetailsClient";
+import { FOOD_ITEMS } from "@/data/mockData";
+
+export function generateStaticParams() {
+  return FOOD_ITEMS.map((item) => ({
+    slug: item.slug,
+  }));
+}
 
 export default async function FoodDetailsPage({ params }) {
   const resolvedParams = await params;
