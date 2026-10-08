@@ -11,74 +11,7 @@ export default function ContactPage() {
 
                 <div className="relative overflow-hidden rounded-[18px] bg-[#fbf7ed] shadow-[0_15px_50px_rgba(53,45,28,0.12)]">
 
-                    {/* ================= NAVBAR ================= */}
-                    <header className="h-[65px] px-6 lg:px-10 flex items-center justify-between border-b border-[#e8dfce]">
-
-                        {/* Logo */}
-                        <Link
-                            href="/"
-                            className="font-serif text-[20px] tracking-[-0.04em] text-[#606543]"
-                        >
-                            Savoré
-                        </Link>
-
-                        {/* Menu */}
-                        <nav className="hidden sm:flex items-center gap-7 text-[9px]">
-                            <Link href="/" className="hover:text-[#69704a]">
-                                Home
-                            </Link>
-
-                            <Link href="/menu" className="hover:text-[#69704a]">
-                                Menu
-                            </Link>
-
-                            <Link href="/about" className="hover:text-[#69704a]">
-                                About
-                            </Link>
-
-                            <Link href="/gallery" className="hover:text-[#69704a]">
-                                Gallery
-                            </Link>
-
-                            <Link
-                                href="/contact"
-                                className="font-semibold text-[#69704a]"
-                            >
-                                Contact
-                            </Link>
-                        </nav>
-
-                        {/* Icons */}
-                        <div className="flex items-center gap-2">
-
-                            <button className="w-7 h-7 rounded-full border border-[#ddd5c4] bg-white flex items-center justify-center">
-                                <svg
-                                    className="w-4 h-4"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <circle cx="10.8" cy="10.8" r="6" />
-                                    <path d="M15.5 15.5L20 20" />
-                                </svg>
-                            </button>
-
-                            <button className="w-7 h-7 rounded-full border border-[#ddd5c4] bg-white flex items-center justify-center">
-                                <svg
-                                    className="w-4 h-4"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <circle cx="12" cy="8" r="3" />
-                                    <path d="M5.5 20c.8-3.5 3-5.2 6.5-5.2s5.7 1.7 6.5 5.2" />
-                                </svg>
-                            </button>
-
-                        </div>
-                    </header>
-
-
+            
                     {/* ================= RESTAURANT IMAGE ================= */}
                     <div className="relative h-[190px] sm:h-[220px] lg:h-[245px] overflow-hidden">
 
