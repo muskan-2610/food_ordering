@@ -1,11 +1,22 @@
 import clientPromise from "@/lib/mongodb";
 import { NextResponse } from "next/server";
-
-
+import { verifyAdmin } from "@/lib/adminAuth";
 
 // POST CREATE A CATEGORY
 export async function POST(request) {
     try {
+        // Verify Admin Authorization
+        const auth = await verifyAdmin(request);
+        if (!auth.authenticated) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: auth.message,
+                },
+                { status: auth.status }
+            );
+        }
+
         const body = await request.json();
 
         const { name, description } = body;

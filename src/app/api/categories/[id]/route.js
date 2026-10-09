@@ -1,6 +1,7 @@
 import clientPromise from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { NextResponse } from "next/server";
+import { verifyAdmin } from "@/lib/adminAuth";
 
 // GET - Get single category
 export async function GET(request, { params }) {
@@ -63,6 +64,18 @@ export async function GET(request, { params }) {
 // PUT - Update single category
 export async function PUT(request, { params }) {
     try {
+        // Verify Admin Authorization
+        const auth = await verifyAdmin(request);
+        if (!auth.authenticated) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: auth.message,
+                },
+                { status: auth.status }
+            );
+        }
+
         const { id } = await params;
 
         // Check if ID is valid
@@ -147,6 +160,18 @@ export async function PUT(request, { params }) {
 // DELETE - Delete single category
 export async function DELETE(request, { params }) {
     try {
+        // Verify Admin Authorization
+        const auth = await verifyAdmin(request);
+        if (!auth.authenticated) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: auth.message,
+                },
+                { status: auth.status }
+            );
+        }
+
         const { id } = await params;
 
         // Check if ID is valid
@@ -164,6 +189,22 @@ export async function DELETE(request, { params }) {
         const client = await clientPromise;
         const db = client.db("food_ordering");
         const categories = db.collection("categories");
+        const foods = db.collection("foods");
+
+        // Check if any foods are linked to this category
+        const linkedFoodsCount = await foods.countDocuments({
+            categoryId: new ObjectId(id),
+        });
+
+        if (linkedFoodsCount > 0) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Cannot delete category because it is linked to existing food items",
+                },
+                { status: 400 }
+            );
+        }
 
         // Delete category
         const result = await categories.deleteOne({
