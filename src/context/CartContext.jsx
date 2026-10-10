@@ -20,6 +20,10 @@ export const initialCartItems = [
   },
 ];
 
+export function isDatabaseId(id) {
+  return typeof id === "string" && /^[0-9a-fA-F]{24}$/.test(id);
+}
+
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [favorites, setFavorites] = useState([]);
@@ -63,21 +67,33 @@ export function CartProvider({ children }) {
   }, [favorites, isClient]);
 
   const addToCart = (product, quantity = 1) => {
+    const rawId = (product._id || product.foodId || product.id || "").toString();
+    const normalizedItem = {
+      ...product,
+      id: rawId,
+      foodId: rawId,
+    };
     setItems((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
+      const existing = prev.find((item) => item.id === rawId);
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id
+          item.id === rawId
             ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
-      return [...prev, { ...product, quantity }];
+      return [...prev, { ...normalizedItem, quantity }];
     });
   };
 
   const removeFromCart = (id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const removeInvalidItems = () => {
+    setItems((prev) =>
+      prev.filter((item) => isDatabaseId(item.foodId || item._id || item.id))
+    );
   };
 
   const updateQuantity = (id, delta) => {
@@ -109,6 +125,11 @@ export function CartProvider({ children }) {
 
   const isFavorite = (id) => favorites.includes(id);
 
+  const invalidItems = items.filter(
+    (item) => !isDatabaseId(item.foodId || item._id || item.id)
+  );
+  const hasInvalidItems = invalidItems.length > 0;
+
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const deliveryFee = subtotal > 500 || items.length === 0 ? 0 : 50;
   const taxes = Math.round(subtotal * 0.05); // 5% GST
@@ -119,6 +140,10 @@ export function CartProvider({ children }) {
     <CartContext.Provider
       value={{
         items,
+        invalidItems,
+        hasInvalidItems,
+        removeInvalidItems,
+        isDatabaseId,
         addToCart,
         removeFromCart,
         updateQuantity,

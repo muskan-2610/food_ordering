@@ -45,9 +45,40 @@ function MenuContent() {
     }
   }, [searchParams]);
 
+  const [dishes, setDishes] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetch("/api/foods")
+      .then((res) => res.json())
+      .then((data) => {
+        if (isMounted && data.success && Array.isArray(data.foods)) {
+          const normalized = data.foods.map((food) => {
+            const dbId = (food._id || food.id).toString();
+            return {
+              ...food,
+              id: dbId,
+              foodId: dbId,
+              _id: dbId,
+            };
+          });
+          setDishes(normalized);
+        }
+      })
+      .catch((err) => console.error("Failed to fetch foods from backend:", err))
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   // Filter & sort logic
   const filteredDishes = useMemo(() => {
-    return FOOD_ITEMS.filter((dish) => {
+    return dishes.filter((dish) => {
       // Category filter
       if (selectedCategory !== "all") {
         const dishCat = (dish.categorySlug || dish.category || "").toLowerCase();
@@ -63,9 +94,9 @@ function MenuContent() {
       // Search query
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        const matchesName = dish.name.toLowerCase().includes(q);
-        const matchesDesc = dish.description.toLowerCase().includes(q);
-        const matchesCat = dish.category.toLowerCase().includes(q);
+        const matchesName = (dish.name || "").toLowerCase().includes(q);
+        const matchesDesc = (dish.description || "").toLowerCase().includes(q);
+        const matchesCat = (dish.category || "").toLowerCase().includes(q);
         if (!matchesName && !matchesDesc && !matchesCat) return false;
       }
 
@@ -73,13 +104,13 @@ function MenuContent() {
     }).sort((a, b) => {
       if (sortBy === "price-asc") return a.price - b.price;
       if (sortBy === "price-desc") return b.price - a.price;
-      if (sortBy === "rating") return b.rating - a.rating;
+      if (sortBy === "rating") return (b.rating || 0) - (a.rating || 0);
       // Default: popular / bestsellers first
       if (a.isBestseller && !b.isBestseller) return -1;
       if (!a.isBestseller && b.isBestseller) return 1;
       return (b.reviews || 0) - (a.reviews || 0);
     });
-  }, [selectedCategory, searchQuery, dietFilter, sortBy]);
+  }, [dishes, selectedCategory, searchQuery, dietFilter, sortBy]);
 
   return (
     <div className="min-h-screen bg-[#FBF8F1] text-[#172012]">
@@ -303,7 +334,16 @@ function MenuContent() {
           </div>
 
           {/* Cards Grid */}
-          {filteredDishes.length > 0 ? (
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                <div
+                  key={n}
+                  className="h-80 rounded-3xl bg-[#FCFAF5] border border-[#61543C]/10 animate-pulse p-4"
+                />
+              ))}
+            </div>
+          ) : filteredDishes.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredDishes.map((dish) => (
                 <FoodCard key={dish.id} food={dish} />

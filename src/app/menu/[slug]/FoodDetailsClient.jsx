@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
@@ -137,6 +137,36 @@ export default function FoodDetailsClient({ slug }) {
 
   const currentSlug = slug || params?.slug; const food = FOOD_ITEMS.find((f) => f.slug === currentSlug);
 
+  const [dbFood, setDbFood] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetch("/api/foods")
+      .then((res) => res.json())
+      .then((data) => {
+        if (isMounted && data.success && Array.isArray(data.foods)) {
+          const match = data.foods.find(
+            (f) => f.slug === currentSlug || (food && f.name?.toLowerCase() === food.name?.toLowerCase())
+          );
+          if (match) {
+            const dbId = (match._id || match.id).toString();
+            setDbFood({
+              ...match,
+              id: dbId,
+              foodId: dbId,
+              _id: dbId,
+            });
+          }
+        }
+      })
+      .catch((err) => console.error("Failed to fetch food details:", err));
+    return () => {
+      isMounted = false;
+    };
+  }, [currentSlug, food]);
+
+  const activeFood = dbFood ? { ...food, ...dbFood, id: dbFood.id, foodId: dbFood.foodId } : food;
+
   const [selectedImg, setSelectedImg] = useState(0);
   const [qty, setQty]           = useState(1);
   const [activeTab, setActiveTab] = useState("description");
@@ -160,14 +190,14 @@ export default function FoodDetailsClient({ slug }) {
   }
 
   const gallery  = GALLERY[food.id] || DEFAULT_GALLERY;
-  const isFav    = isFavorite(food.id);
+  const isFav    = isFavorite(activeFood.id);
 
   const related  = FOOD_ITEMS.filter((f) => f.categorySlug === food.categorySlug && f.slug !== food.slug);
   const fillers  = FOOD_ITEMS.filter((f) => f.slug !== food.slug && !related.find((r) => r.id === f.id));
   const relatedProducts = [...related, ...fillers].slice(0, 4);
 
   const handleAddToCart = () => {
-    addToCart(food, qty);
+    addToCart(activeFood, qty);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };

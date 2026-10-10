@@ -273,7 +273,16 @@ function VegBadge() {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, subtotal, updateQuantity } = useCart();
+  const {
+    items,
+    invalidItems = [],
+    hasInvalidItems = false,
+    removeInvalidItems,
+    subtotal,
+    updateQuantity,
+  } = useCart();
+
+  const [checkoutError, setCheckoutError] = useState("");
 
   // Form State with prefilled Figma defaults (#75:13947 to #75:13952)
   const [formData, setFormData] = useState({
@@ -342,7 +351,14 @@ export default function CheckoutPage() {
 
   const handleContinueToPayment = (e) => {
     e.preventDefault();
+    if (hasInvalidItems) {
+      setCheckoutError(
+        `Your cart contains outdated items (${invalidItems.map((i) => `"${i.name}"`).join(", ")}). Please remove them before continuing.`
+      );
+      return;
+    }
     if (validateForm()) {
+      setCheckoutError("");
       // Save delivery details to sessionStorage for the payment step
       if (typeof window !== "undefined") {
         sessionStorage.setItem("savore_delivery_info", JSON.stringify(formData));
@@ -917,6 +933,28 @@ export default function CheckoutPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Outdated Items Alert Banner */}
+              {checkoutError && (
+                <div className="mb-3.5 p-3 rounded-[10px] bg-[#FFF8E6] border border-[#F3E0B5] text-[#8C6218] text-xs animate-fade-in">
+                  <div className="flex items-start gap-2">
+                    <span className="flex-shrink-0 text-sm">⚠️</span>
+                    <p className="leading-snug font-medium">{checkoutError}</p>
+                  </div>
+                  {hasInvalidItems && removeInvalidItems && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        removeInvalidItems();
+                        setCheckoutError("");
+                      }}
+                      className="mt-2.5 w-full py-1.5 px-3 rounded-[6px] bg-[#8C6218] text-white text-xs font-bold hover:bg-[#735011] transition-colors cursor-pointer"
+                    >
+                      Remove Outdated Items
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Continue to Payment CTA (#75:13962, bg #AB6D24) */}
               <button

@@ -13,8 +13,9 @@ export default function FoodCard({
 }) {
   const { addToCart, toggleFavorite, isFavorite, items, updateQuantity } = useCart();
 
+  const foodDatabaseId = (food?._id || food?.foodId || food?.id || "food-1").toString();
+
   const {
-    id = "food-1",
     name = "Signature Dish",
     slug = "signature-dish",
     category = "Specialty",
@@ -27,9 +28,11 @@ export default function FoodCard({
     isBestseller = false,
   } = food || {};
 
-  const cartItem = items.find((item) => item.id === id);
+  const cartItem = items.find(
+    (item) => (item.foodId || item._id || item.id) === foodDatabaseId
+  );
   const inCart = !!cartItem;
-  const isFav = isFavorite(id);
+  const isFav = isFavorite(foodDatabaseId);
 
   return (
     <div
@@ -52,7 +55,7 @@ export default function FoodCard({
           type="button"
           onClick={(e) => {
             e.preventDefault();
-            toggleFavorite(id);
+            toggleFavorite(foodDatabaseId);
           }}
           className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-transform active:scale-90 shadow-sm backdrop-blur-xs ${
             isFav
@@ -127,7 +130,7 @@ export default function FoodCard({
             <div className="inline-flex items-center rounded-full bg-[#172012] text-white px-2 py-1 gap-2 shadow-xs">
               <button
                 type="button"
-                onClick={() => updateQuantity(id, -1)}
+                onClick={() => updateQuantity(foodDatabaseId, -1)}
                 className="w-6 h-6 flex items-center justify-center font-bold hover:text-[#C8965B] transition-colors"
                 aria-label="Decrease"
               >
@@ -138,7 +141,7 @@ export default function FoodCard({
               </span>
               <button
                 type="button"
-                onClick={() => updateQuantity(id, 1)}
+                onClick={() => updateQuantity(foodDatabaseId, 1)}
                 className="w-6 h-6 flex items-center justify-center font-bold hover:text-[#C8965B] transition-colors"
                 aria-label="Increase"
               >
@@ -148,7 +151,12 @@ export default function FoodCard({
           ) : (
             <button
               type="button"
-              onClick={() => addToCart(food, 1)}
+              onClick={() =>
+                addToCart(
+                  { ...food, id: foodDatabaseId, foodId: foodDatabaseId },
+                  1
+                )
+              }
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#172012] text-[#FFFDF6] hover:bg-[#263F1B] active:bg-[#0D130B] border border-[#263F1B] transition-all duration-200 shadow-xs hover:shadow-sm"
             >
               <CartIcon className="w-3.5 h-3.5" />

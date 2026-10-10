@@ -149,7 +149,14 @@ function VegBadge() {
 
 export default function PaymentPage() {
   const router = useRouter();
-  const { items, subtotal, clearCart } = useCart();
+  const {
+    items,
+    invalidItems = [],
+    hasInvalidItems = false,
+    removeInvalidItems,
+    subtotal,
+    clearCart,
+  } = useCart();
 
   // ONLY TWO allowed payment methods: "upi" or "cod" - Default to COD for working flow
   const [paymentMethod, setPaymentMethod] = useState("cod");
@@ -205,6 +212,13 @@ export default function PaymentPage() {
 
     if (!items || items.length === 0) {
       setErrorMessage("Your cart is empty. Please add items to your cart before proceeding.");
+      return;
+    }
+
+    if (hasInvalidItems) {
+      setErrorMessage(
+        `Your cart contains outdated items (${invalidItems.map((i) => `"${i.name}"`).join(", ")}). Please remove them before placing your order.`
+      );
       return;
     }
 
@@ -778,11 +792,53 @@ export default function PaymentPage() {
                 </div>
               </div>
 
+              {/* Outdated Items Alert Banner */}
+              {hasInvalidItems && (
+                <div className="mb-3.5 p-3 rounded-[10px] bg-[#FFF8E6] border border-[#F3E0B5] text-[#8C6218] text-xs animate-fade-in">
+                  <div className="flex items-start gap-2">
+                    <span className="flex-shrink-0 text-sm">⚠️</span>
+                    <div>
+                      <p className="font-bold">Outdated Cart Items Detected</p>
+                      <p className="mt-0.5 text-[11px] leading-snug">
+                        The following items have invalid IDs:{" "}
+                        {invalidItems.map((i) => `"${i.name}" (${i.id})`).join(", ")}. Please remove them to proceed.
+                      </p>
+                    </div>
+                  </div>
+                  {removeInvalidItems && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        removeInvalidItems();
+                        setErrorMessage("");
+                      }}
+                      className="mt-2.5 w-full py-1.5 px-3 rounded-[6px] bg-[#8C6218] text-white text-xs font-bold hover:bg-[#735011] transition-colors cursor-pointer"
+                    >
+                      Remove Outdated Items
+                    </button>
+                  )}
+                </div>
+              )}
+
               {/* Error Message Alert */}
               {errorMessage && (
-                <div className="mb-3.5 p-3 rounded-[10px] bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs font-medium flex items-start gap-2 animate-fade-in">
-                  <span className="flex-shrink-0 text-sm">⚠️</span>
-                  <span className="leading-snug">{errorMessage}</span>
+                <div className="mb-3.5 p-3 rounded-[10px] bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs font-medium flex flex-col gap-2 animate-fade-in">
+                  <div className="flex items-start gap-2">
+                    <span className="flex-shrink-0 text-sm">⚠️</span>
+                    <span className="leading-snug">{errorMessage}</span>
+                  </div>
+                  {(errorMessage.includes("Invalid food ID") || hasInvalidItems) && removeInvalidItems && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        removeInvalidItems();
+                        setErrorMessage("");
+                      }}
+                      className="py-1 px-2.5 rounded-[6px] bg-[#991B1B] text-white text-[11px] font-bold hover:bg-[#7f1d1d] transition-colors self-start cursor-pointer"
+                    >
+                      Remove Outdated Items
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -790,9 +846,9 @@ export default function PaymentPage() {
               <button
                 type="button"
                 onClick={handlePlaceOrder}
-                disabled={isPlacingOrder || paymentMethod === "upi"}
+                disabled={isPlacingOrder || paymentMethod === "upi" || hasInvalidItems}
                 className={`w-full h-11 rounded-[10px] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs select-none ${
-                  paymentMethod === "upi"
+                  paymentMethod === "upi" || hasInvalidItems
                     ? "bg-[#858680] cursor-not-allowed opacity-80"
                     : "bg-[#AB6D24] hover:bg-[#955A1C] active:scale-[0.99] disabled:opacity-70"
                 }`}
@@ -800,6 +856,8 @@ export default function PaymentPage() {
               >
                 {isPlacingOrder ? (
                   <span>Placing Your Order...</span>
+                ) : hasInvalidItems ? (
+                  <span>Remove Outdated Items to Place Order</span>
                 ) : paymentMethod === "upi" ? (
                   <span>UPI Not Available (Select COD)</span>
                 ) : (

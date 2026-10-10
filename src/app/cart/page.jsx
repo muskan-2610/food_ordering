@@ -226,6 +226,10 @@ export default function CartPage() {
   const router = useRouter();
   const {
     items,
+    invalidItems = [],
+    hasInvalidItems = false,
+    removeInvalidItems,
+    isDatabaseId,
     addToCart,
     removeFromCart,
     updateQuantity,
@@ -380,6 +384,29 @@ export default function CartPage() {
               className="bg-[#FFFCF7] border border-[#EEE6D9] shadow-xs"
               style={{ borderRadius: "15px", padding: "16px" }}
             >
+              {hasInvalidItems && (
+                <div className="mb-4 p-3.5 rounded-[12px] bg-[#FFF8E6] border border-[#F3E0B5] text-[#8C6218] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
+                  <div className="flex items-start gap-2.5">
+                    <span className="text-base flex-shrink-0">⚠️</span>
+                    <div className="text-xs">
+                      <p className="font-bold">Outdated Item Detected in Cart</p>
+                      <p className="mt-0.5 text-[#735011]">
+                        Some dishes in your cart (e.g. {invalidItems.map((i) => `"${i.name}"`).join(", ")}) have outdated IDs. Please remove them and re-add from our menu to place your order.
+                      </p>
+                    </div>
+                  </div>
+                  {removeInvalidItems && (
+                    <button
+                      type="button"
+                      onClick={removeInvalidItems}
+                      className="px-3 py-1.5 rounded-[8px] bg-[#8C6218] text-white text-xs font-bold hover:bg-[#735011] transition-colors whitespace-nowrap self-end sm:self-auto cursor-pointer shadow-xs"
+                    >
+                      Remove Outdated Items
+                    </button>
+                  )}
+                </div>
+              )}
+
               {items.length === 0 ? (
                 <div className="text-center py-12 px-4">
                   <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#F5F2E3] flex items-center justify-center text-[#A15B27]">
@@ -411,44 +438,60 @@ export default function CartPage() {
                 </div>
               ) : (
                 <div className="divide-y divide-[#EEE6D9]">
-                  {items.map((item) => (
-                    <div
-                      key={item.id}
-                      className="py-3.5 first:pt-0 last:pb-0 flex items-center gap-3.5 sm:gap-4"
-                    >
-                      {/* Food image (#63:4770, rounded 10px) */}
+                  {items.map((item) => {
+                    const isItemInvalid = isDatabaseId && !isDatabaseId(item.foodId || item._id || item.id);
+                    return (
                       <div
-                        className="relative w-[74px] h-[74px] sm:w-[80px] sm:h-[80px] rounded-[10px] overflow-hidden bg-[#F7EAD6] flex-shrink-0"
+                        key={item.id}
+                        className="py-3.5 first:pt-0 last:pb-0 flex items-center gap-3.5 sm:gap-4"
                       >
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          className="object-cover"
-                          sizes="80px"
-                        />
-                      </div>
-
-                      {/* Item Details */}
-                      <div className="flex-1 min-w-0">
-                        {/* Name & Veg badge */}
-                        <div className="flex items-center gap-1.5 mb-1">
-                          <h3
-                            className="font-bold text-[#191C16] text-sm leading-tight truncate"
-                            style={{ fontFamily: "Arimo, Inter, sans-serif" }}
-                          >
-                            {item.name}
-                          </h3>
-                          <VegBadge />
+                        {/* Food image (#63:4770, rounded 10px) */}
+                        <div
+                          className="relative w-[74px] h-[74px] sm:w-[80px] sm:h-[80px] rounded-[10px] overflow-hidden bg-[#F7EAD6] flex-shrink-0"
+                        >
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            className="object-cover"
+                            sizes="80px"
+                          />
                         </div>
 
-                        {/* Description */}
-                        <p
-                          className="text-[11px] text-[#818078] leading-tight line-clamp-1 mb-2.5"
-                          style={{ fontFamily: "Arimo, Inter, sans-serif" }}
-                        >
-                          {item.description || "Fresh handcrafted recipe with chef spices."}
-                        </p>
+                        {/* Item Details */}
+                        <div className="flex-1 min-w-0">
+                          {/* Name & Veg badge */}
+                          <div className="flex items-center gap-1.5 mb-1">
+                            <h3
+                              className="font-bold text-[#191C16] text-sm leading-tight truncate"
+                              style={{ fontFamily: "Arimo, Inter, sans-serif" }}
+                            >
+                              {item.name}
+                            </h3>
+                            <VegBadge />
+                          </div>
+
+                          {/* Description */}
+                          <p
+                            className="text-[11px] text-[#818078] leading-tight line-clamp-1 mb-2.5"
+                            style={{ fontFamily: "Arimo, Inter, sans-serif" }}
+                          >
+                            {item.description || "Fresh handcrafted recipe with chef spices."}
+                          </p>
+
+                          {/* Outdated item indicator */}
+                          {isItemInvalid && (
+                            <div className="mb-2 flex items-center justify-between p-1.5 rounded-[6px] bg-[#FFF8E6] border border-[#F3E0B5] text-[10.5px] text-[#8C6218]">
+                              <span>⚠️ Outdated item reference.</span>
+                              <button
+                                type="button"
+                                onClick={() => removeFromCart(item.id)}
+                                className="text-[#8C6218] font-bold underline hover:text-[#735011] ml-2 cursor-pointer"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          )}
 
                         {/* Controls Row: Unit price, Qty Selector, Line total */}
                         <div className="flex items-center justify-between">
@@ -513,7 +556,8 @@ export default function CartPage() {
                         <TrashIcon className="w-4 h-4" />
                       </button>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -684,14 +728,30 @@ export default function CartPage() {
               </div>
 
               {/* Proceed to Checkout CTA Button (#63:4870, #FFC461, rounded 8px) */}
-              <Link
-                href="/checkout"
-                className="w-full h-12 rounded-[8px] bg-[#FFC461] hover:bg-[#f5b64c] active:scale-[0.99] text-[#191C16] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs select-none"
-                style={{ fontFamily: "Arimo, Inter, sans-serif" }}
-              >
-                <span>Proceed to Checkout</span>
-                <ArrowRightIcon className="w-4 h-4" />
-              </Link>
+              {hasInvalidItems ? (
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={removeInvalidItems}
+                    className="w-full h-12 rounded-[8px] bg-[#FFF8E6] border border-[#F3E0B5] text-[#8C6218] font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#FCEFD0] transition-colors shadow-xs cursor-pointer select-none"
+                    style={{ fontFamily: "Arimo, Inter, sans-serif" }}
+                  >
+                    <span>⚠️ Remove Outdated Items to Proceed</span>
+                  </button>
+                  <p className="text-[10.5px] text-[#8C6218] text-center">
+                    Cart contains outdated items. Please remove them before checkout.
+                  </p>
+                </div>
+              ) : (
+                <Link
+                  href="/checkout"
+                  className="w-full h-12 rounded-[8px] bg-[#FFC461] hover:bg-[#f5b64c] active:scale-[0.99] text-[#191C16] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs select-none"
+                  style={{ fontFamily: "Arimo, Inter, sans-serif" }}
+                >
+                  <span>Proceed to Checkout</span>
+                  <ArrowRightIcon className="w-4 h-4" />
+                </Link>
+              )}
             </div>
 
             {/* Order Benefits Card (#63:4874, rounded 18px, bg #F5F2E3) */}

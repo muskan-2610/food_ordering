@@ -2,6 +2,7 @@ import clientPromise from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/adminAuth";
+import { ensureDefaultFoods } from "@/lib/seedFoods";
 
 // POST - Create food
 export async function POST(request) {
@@ -135,6 +136,9 @@ export async function GET() {
         const client = await clientPromise;
         const db = client.db("food_ordering");
         const foods = db.collection("foods");
+
+        // Ensure default menu items exist in database
+        await ensureDefaultFoods(db);
 
         // Get all foods
         const allFoods = await foods
