@@ -136,6 +136,16 @@ export async function POST(request) {
 
         // 6. Generate readable order ID (e.g. SAV-839210)
         const orderCode = `SAV-${Math.floor(100000 + Math.random() * 900000)}`;
+        const now = new Date();
+
+        const initialTimeline = [
+            {
+                status: "Ordered",
+                timestamp: now,
+                actor: "customer",
+                actorId: auth.user.userId,
+            },
+        ];
 
         const newOrder = {
             orderId: orderCode,
@@ -152,8 +162,9 @@ export async function POST(request) {
             paymentMethod: normalizedPayment,
             paymentStatus: "Pending", // Payment status separate from order status
             orderStatus: "Ordered",   // Initial order status
-            createdAt: new Date(),
-            updatedAt: new Date(),
+            timeline: initialTimeline,
+            createdAt: now,
+            updatedAt: now,
         };
 
         const result = await orders.insertOne(newOrder);
@@ -171,6 +182,7 @@ export async function POST(request) {
                     paymentMethod: newOrder.paymentMethod,
                     paymentStatus: newOrder.paymentStatus,
                     orderStatus: newOrder.orderStatus,
+                    timeline: newOrder.timeline,
                     items: newOrder.items,
                     deliveryAddress: newOrder.deliveryAddress,
                     createdAt: newOrder.createdAt,

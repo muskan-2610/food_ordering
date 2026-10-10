@@ -72,16 +72,35 @@ export async function PATCH(request, { params }) {
 
         const setFields = { orderStatus: newStatus, updatedAt: now };
         if (newStatus === "Delivered") setFields.deliveredAt = now;
+        if (newStatus === "Cancelled" && !order.cancelledAt) setFields.cancelledAt = now;
+
+        const timelineEvent = {
+            status: newStatus,
+            timestamp: now,
+            actor: "admin",
+            actorId: auth.admin.adminId || auth.admin.email || "admin",
+        };
+
         const result = await orders.findOneAndUpdate(
             { _id: new ObjectId(id), orderStatus: { $nin: TERMINAL_STATUSES } },
-            { $set: setFields },
+            {
+                $set: setFields,
+                $push: { timeline: timelineEvent },
+            },
             { returnDocument: "after" }
         );
         if (!result) {
             return NextResponse.json({ success: false, message: "Order status could not be updated. It may have changed concurrently." }, { status: 409 });
         }
-        const responseOrder = { id: result._id, orderId: result.orderId, orderStatus: result.orderStatus, updatedAt: result.updatedAt };
+        const responseOrder = {
+            id: result._id,
+            orderId: result.orderId,
+            orderStatus: result.orderStatus,
+            updatedAt: result.updatedAt,
+            timeline: result.timeline,
+        };
         if (result.deliveredAt) responseOrder.deliveredAt = result.deliveredAt;
+        if (result.cancelledAt) responseOrder.cancelledAt = result.cancelledAt;
         return NextResponse.json({ success: true, message: "Order status updated to " + newStatus, order: responseOrder }, { status: 200 });
     } catch (error) {
         console.error("Admin update order status error:", error);

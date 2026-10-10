@@ -97,11 +97,77 @@ export async function GET(request, { params }) {
             }
         }
 
-        // Step 6: Return the complete order document
+        // Step 6: Construct backward-compatible timeline and sanitize response
+        function getOrderTimeline(orderDoc, isUserAdmin) {
+            let list = [];
+            if (Array.isArray(orderDoc.timeline) && orderDoc.timeline.length > 0) {
+                list = [...orderDoc.timeline];
+                const hasOrdered = list.some((e) => e.status === "Ordered");
+                if (!hasOrdered && orderDoc.createdAt) {
+                    list.unshift({
+                        status: "Ordered",
+                        timestamp: orderDoc.createdAt,
+                        actor: "customer",
+                        inferred: true,
+                    });
+                }
+            } else {
+                // Pure legacy order fallback without inventing intermediate events
+                if (orderDoc.createdAt) {
+                    list.push({
+                        status: "Ordered",
+                        timestamp: orderDoc.createdAt,
+                        actor: "customer",
+                        inferred: true,
+                    });
+                }
+                if (orderDoc.orderStatus === "Cancelled" && orderDoc.cancelledAt) {
+                    list.push({
+                        status: "Cancelled",
+                        timestamp: orderDoc.cancelledAt,
+                        actor: "unknown",
+                        inferred: true,
+                    });
+                } else if (orderDoc.orderStatus === "Delivered" && orderDoc.deliveredAt) {
+                    list.push({
+                        status: "Delivered",
+                        timestamp: orderDoc.deliveredAt,
+                        actor: "admin",
+                        inferred: true,
+                    });
+                } else if (
+                    orderDoc.orderStatus &&
+                    orderDoc.orderStatus !== "Ordered" &&
+                    orderDoc.updatedAt
+                ) {
+                    list.push({
+                        status: orderDoc.orderStatus,
+                        timestamp: orderDoc.updatedAt,
+                        actor: "unknown",
+                        inferred: true,
+                    });
+                }
+            }
+
+            // Expose timeline safely: customers only see status/timestamp and actor type
+            return list.map((event) => {
+                if (!isUserAdmin && event.actor === "admin") {
+                    const { actorId, actorEmail, ...rest } = event;
+                    return rest;
+                }
+                return event;
+            });
+        }
+
+        const safeOrder = {
+            ...order,
+            timeline: getOrderTimeline(order, isAdmin),
+        };
+
         return NextResponse.json(
             {
                 success: true,
-                order,
+                order: safeOrder,
             },
             { status: 200 }
         );
@@ -221,6 +287,13 @@ export async function PATCH(request, { params }) {
         const cancellableStatuses = ["Ordered", "Processing"];
         const now = new Date();
 
+        const timelineEvent = {
+            status: "Cancelled",
+            timestamp: now,
+            actor: "customer",
+            actorId: tokenUserId.toString(),
+        };
+
         const result = await orders.findOneAndUpdate(
             {
                 _id: new ObjectId(id),
@@ -232,6 +305,9 @@ export async function PATCH(request, { params }) {
                     orderStatus: "Cancelled",
                     cancelledAt: now,
                     updatedAt: now,
+                },
+                $push: {
+                    timeline: timelineEvent,
                 },
             },
             { returnDocument: "after" }
@@ -260,6 +336,7 @@ export async function PATCH(request, { params }) {
                     orderStatus: result.orderStatus,
                     cancelledAt: result.cancelledAt,
                     updatedAt: result.updatedAt,
+                    timeline: result.timeline,
                 },
             },
             { status: 200 }
