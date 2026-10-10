@@ -6,40 +6,17 @@ const CartContext = createContext(null);
 
 export const initialCartItems = [
   {
-    id: "dish-1",
-    name: "Margherita Pizza",
-    category: "Pizza",
-    slug: "margherita-pizza",
-    price: 299,
-    quantity: 1,
-    image: "/assets/dish_pizza.png",
-    description: "Classic delight with fresh tomatoes, mozzarella cheese, and basil.",
-    isVeg: true,
-    rating: 4.8,
-  },
-  {
-    id: "dish-3",
-    name: "Pasta Alfredo",
-    category: "Pasta",
-    slug: "pasta-alfredo",
-    price: 199,
-    quantity: 1,
-    image: "/assets/category_banner.png",
-    description: "Rich and creamy white sauce pasta with parmesan and herbs.",
-    isVeg: true,
-    rating: 4.7,
-  },
-  {
-    id: "dish-5",
-    name: "Chocolate Brownie",
-    category: "Desserts",
-    slug: "chocolate-brownie",
+    id: "6ac8fad98524462ccdcb05dd",
+    foodId: "6ac8fad98524462ccdcb05dd",
+    name: "Veg Fried Rice",
+    category: "Chinese",
+    slug: "veg-fried-rice",
     price: 180,
     quantity: 1,
-    image: "/assets/category_desserts.png",
-    description: "Decadent chocolate brownie served with vanilla ice cream.",
+    image: "/assets/dish_pizza.png",
+    description: "Classic stir-fried rice tossed with fresh garden vegetables and authentic seasonings.",
     isVeg: true,
-    rating: 4.9,
+    rating: 4.8,
   },
 ];
 
@@ -123,6 +100,13 @@ export function CartProvider({ children }) {
     );
   };
 
+  const clearCart = () => {
+    setItems([]);
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("savore_cart");
+    }
+  };
+
   const isFavorite = (id) => favorites.includes(id);
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -138,6 +122,7 @@ export function CartProvider({ children }) {
         addToCart,
         removeFromCart,
         updateQuantity,
+        clearCart,
         favorites,
         toggleFavorite,
         isFavorite,

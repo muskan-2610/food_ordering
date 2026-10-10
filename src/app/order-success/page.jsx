@@ -109,18 +109,83 @@ export default function OrderSuccessPage() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderIdParam = urlParams.get("id") || urlParams.get("orderId");
+
+      if (orderIdParam) {
+        // Fetch real order from backend API to display verified database data
+        fetch(`/api/orders/${orderIdParam}`, { credentials: "include" })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success && data.order) {
+              const o = data.order;
+              const formattedDate = o.createdAt
+                ? new Date(o.createdAt).toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  }) +
+                  " | " +
+                  new Date(o.createdAt).toLocaleTimeString("en-IN", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })
+                : "Today";
+
+              setOrder({
+                orderId: o.orderId ? (o.orderId.startsWith("#") ? o.orderId : `#${o.orderId}`) : `#${o._id}`,
+                date: formattedDate,
+                items: (o.items || []).map((it) => ({
+                  name: it.name,
+                  quantity: it.quantity,
+                  price: it.price,
+                })),
+                total: o.total,
+                paymentMethod: o.paymentMethod === "COD" ? "Cash on Delivery" : o.paymentMethod,
+                deliveryInfo: {
+                  fullName: o.customerName || "Customer",
+                  address: o.deliveryAddress || "",
+                  phoneNumber: o.customerPhone || "",
+                },
+              });
+              sessionStorage.setItem("savore_last_order", JSON.stringify(o));
+              return;
+            }
+          })
+          .catch((err) => {
+            console.error("Failed to fetch verified order:", err);
+          });
+      }
+
       const savedOrder = sessionStorage.getItem("savore_last_order");
       if (savedOrder) {
         try {
           const parsed = JSON.parse(savedOrder);
+          const formattedDate = parsed.createdAt
+            ? new Date(parsed.createdAt).toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              }) +
+              " | " +
+              new Date(parsed.createdAt).toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+              })
+            : parsed.date || "Today";
+
           setOrder((prev) => ({
             ...prev,
-            orderId: parsed.orderId ? `#${parsed.orderId}` : prev.orderId,
-            date: parsed.date ? `${parsed.date} | 12:30 PM` : prev.date,
+            orderId: parsed.orderId ? (parsed.orderId.startsWith("#") ? parsed.orderId : `#${parsed.orderId}`) : prev.orderId,
+            date: formattedDate,
             items: parsed.items && parsed.items.length > 0 ? parsed.items : prev.items,
             total: parsed.total || prev.total,
-            paymentMethod: parsed.paymentMethod || prev.paymentMethod,
-            deliveryInfo: parsed.deliveryInfo || prev.deliveryInfo,
+            paymentMethod: parsed.paymentMethod === "COD" ? "Cash on Delivery" : (parsed.paymentMethod || prev.paymentMethod),
+            deliveryInfo: {
+              fullName: parsed.customerName || parsed.deliveryInfo?.fullName || prev.deliveryInfo.fullName,
+              address: parsed.deliveryAddress || parsed.deliveryInfo?.address || prev.deliveryInfo.address,
+              phoneNumber: parsed.customerPhone || parsed.deliveryInfo?.phoneNumber || prev.deliveryInfo.phoneNumber,
+            },
           }));
         } catch (e) {
           // ignore fallback

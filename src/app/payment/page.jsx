@@ -149,13 +149,14 @@ function VegBadge() {
 
 export default function PaymentPage() {
   const router = useRouter();
-  const { items, subtotal } = useCart();
+  const { items, subtotal, clearCart } = useCart();
 
-  // ONLY TWO allowed payment methods: "upi" or "cod"
-  const [paymentMethod, setPaymentMethod] = useState("upi");
+  // ONLY TWO allowed payment methods: "upi" or "cod" - Default to COD for working flow
+  const [paymentMethod, setPaymentMethod] = useState("cod");
   const [selectedUpiApp, setSelectedUpiApp] = useState("gpay");
   const [customUpiId, setCustomUpiId] = useState("");
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   // Delivery info passed from checkout
   const [deliveryInfo, setDeliveryInfo] = useState({
@@ -188,34 +189,90 @@ export default function PaymentPage() {
   const total = Math.max(0, subtotal - discountAmount + deliveryFee);
   const totalItemsCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  const handlePlaceOrder = (e) => {
-    e.preventDefault();
-    setIsPlacingOrder(true);
+  const handlePlaceOrder = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (isPlacingOrder) return;
 
-    const orderData = {
-      orderId: "SAV-" + Math.floor(100000 + Math.random() * 900000),
-      date: new Date().toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      }),
-      items,
-      subtotal,
-      deliveryFee,
-      discountAmount,
-      total,
-      paymentMethod: paymentMethod === "upi" ? `UPI (${selectedUpiApp.toUpperCase()})` : "Cash on Delivery",
-      deliveryInfo,
-      estimatedDelivery: "30-40 mins",
-    };
+    setErrorMessage("");
 
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("savore_last_order", JSON.stringify(orderData));
+    // Safe UPI check: UPI has no gateway yet, do not falsely claim success
+    if (paymentMethod === "upi") {
+      setErrorMessage(
+        "Online UPI payment gateway integration is currently in progress. Please select Cash on Delivery (COD) to place your order."
+      );
+      return;
     }
 
-    setTimeout(() => {
-      router.push("/order-success");
-    }, 400);
+    if (!items || items.length === 0) {
+      setErrorMessage("Your cart is empty. Please add items to your cart before proceeding.");
+      return;
+    }
+
+    if (!deliveryInfo?.fullName || !deliveryInfo?.phoneNumber || !deliveryInfo?.address) {
+      setErrorMessage("Delivery details are incomplete. Please return to Checkout to provide full details.");
+      return;
+    }
+
+    setIsPlacingOrder(true);
+
+    // Send only documented, customer-editable fields: items, deliveryInfo, paymentMethod
+    // Never send client-calculated total, paymentStatus, orderStatus, timeline, or actor
+    const orderPayload = {
+      items: items.map((item) => ({
+        foodId: item.foodId || item._id || item.id,
+        quantity: item.quantity,
+      })),
+      deliveryInfo: {
+        fullName: deliveryInfo.fullName.trim(),
+        phoneNumber: deliveryInfo.phoneNumber.trim(),
+        address: deliveryInfo.address.trim(),
+        pincode: deliveryInfo.pincode ? deliveryInfo.pincode.trim() : "",
+      },
+      paymentMethod: "COD",
+    };
+
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(orderPayload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        if (res.status === 401) {
+          setErrorMessage("Please log in to place your order. Redirecting to login...");
+          setTimeout(() => {
+            router.push("/login");
+          }, 1500);
+          return;
+        }
+        setErrorMessage(data.message || "Failed to place order. Please try again.");
+        setIsPlacingOrder(false);
+        return;
+      }
+
+      // Clear cart and checkout sessions only after successful order creation
+      if (clearCart) {
+        clearCart();
+      }
+      if (typeof window !== "undefined") {
+        sessionStorage.removeItem("savore_delivery_info");
+        sessionStorage.removeItem("savore_discount");
+        sessionStorage.setItem("savore_last_order", JSON.stringify(data.order));
+      }
+
+      // Navigate to order-success only after backend confirmation
+      router.push("/order-success?id=" + data.order.id);
+    } catch (err) {
+      console.error("Order placement error:", err);
+      setErrorMessage("Network error. Please check your connection and try again.");
+      setIsPlacingOrder(false);
+    }
   };
 
   return (
@@ -470,6 +527,9 @@ export default function PaymentPage() {
                     {/* Sub-Selection for UPI when active */}
                     {paymentMethod === "upi" && (
                       <div className="mt-4 pt-3.5 border-t border-[#AB6D24]/15 space-y-3 animate-fade-in">
+                        <div className="p-2.5 rounded-[8px] bg-[#FFF8E6] border border-[#F3E0B5] text-[11px] text-[#8C6218] leading-relaxed">
+                          ℹ️ <strong>UPI Gateway Notice:</strong> Real-time online UPI payments are currently under integration. Please choose <strong>Cash on Delivery (COD)</strong> below to place your order.
+                        </div>
                         <label
                           className="block text-[11px] font-bold text-[#171E17]"
                           style={{ fontFamily: "Arimo, Inter, sans-serif" }}
@@ -718,20 +778,34 @@ export default function PaymentPage() {
                 </div>
               </div>
 
+              {/* Error Message Alert */}
+              {errorMessage && (
+                <div className="mb-3.5 p-3 rounded-[10px] bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs font-medium flex items-start gap-2 animate-fade-in">
+                  <span className="flex-shrink-0 text-sm">⚠️</span>
+                  <span className="leading-snug">{errorMessage}</span>
+                </div>
+              )}
+
               {/* Place Order CTA Button */}
               <button
                 type="button"
                 onClick={handlePlaceOrder}
-                disabled={isPlacingOrder}
-                className="w-full h-11 rounded-[10px] bg-[#AB6D24] hover:bg-[#955A1C] active:scale-[0.99] disabled:opacity-70 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs select-none"
+                disabled={isPlacingOrder || paymentMethod === "upi"}
+                className={`w-full h-11 rounded-[10px] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs select-none ${
+                  paymentMethod === "upi"
+                    ? "bg-[#858680] cursor-not-allowed opacity-80"
+                    : "bg-[#AB6D24] hover:bg-[#955A1C] active:scale-[0.99] disabled:opacity-70"
+                }`}
                 style={{ fontFamily: "Arimo, Inter, sans-serif" }}
               >
                 {isPlacingOrder ? (
                   <span>Placing Your Order...</span>
+                ) : paymentMethod === "upi" ? (
+                  <span>UPI Not Available (Select COD)</span>
                 ) : (
                   <>
                     <CheckIcon className="w-3.5 h-3.5" />
-                    <span>Place Order (₹{total})</span>
+                    <span>Place Order (Cash on Delivery)</span>
                     <ArrowRightIcon className="w-3.5 h-3.5" />
                   </>
                 )}

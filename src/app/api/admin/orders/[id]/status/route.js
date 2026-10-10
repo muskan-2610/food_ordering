@@ -72,7 +72,11 @@ export async function PATCH(request, { params }) {
 
         const setFields = { orderStatus: newStatus, updatedAt: now };
         if (newStatus === "Delivered") setFields.deliveredAt = now;
-        if (newStatus === "Cancelled" && !order.cancelledAt) setFields.cancelledAt = now;
+        if (newStatus === "Cancelled") {
+            if (!order.cancelledAt) setFields.cancelledAt = now;
+            // On cancellation of an unpaid order, reconcile pending payment without overwriting confirmed payment
+            if (order.paymentStatus === "Pending") setFields.paymentStatus = "Cancelled";
+        }
 
         const timelineEvent = {
             status: newStatus,
@@ -96,11 +100,13 @@ export async function PATCH(request, { params }) {
             id: result._id,
             orderId: result.orderId,
             orderStatus: result.orderStatus,
+            paymentStatus: result.paymentStatus,
             updatedAt: result.updatedAt,
             timeline: result.timeline,
         };
         if (result.deliveredAt) responseOrder.deliveredAt = result.deliveredAt;
         if (result.cancelledAt) responseOrder.cancelledAt = result.cancelledAt;
+        if (result.paidAt) responseOrder.paidAt = result.paidAt;
         return NextResponse.json({ success: true, message: "Order status updated to " + newStatus, order: responseOrder }, { status: 200 });
     } catch (error) {
         console.error("Admin update order status error:", error);

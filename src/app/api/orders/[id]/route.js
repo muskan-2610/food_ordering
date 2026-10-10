@@ -294,6 +294,16 @@ export async function PATCH(request, { params }) {
             actorId: tokenUserId.toString(),
         };
 
+        const setFields = {
+            orderStatus: "Cancelled",
+            cancelledAt: now,
+            updatedAt: now,
+        };
+        // On cancellation of an unpaid order, reconcile pending payment without overwriting confirmed payment
+        if (order.paymentStatus === "Pending") {
+            setFields.paymentStatus = "Cancelled";
+        }
+
         const result = await orders.findOneAndUpdate(
             {
                 _id: new ObjectId(id),
@@ -301,11 +311,7 @@ export async function PATCH(request, { params }) {
                 orderStatus: { $in: cancellableStatuses },
             },
             {
-                $set: {
-                    orderStatus: "Cancelled",
-                    cancelledAt: now,
-                    updatedAt: now,
-                },
+                $set: setFields,
                 $push: {
                     timeline: timelineEvent,
                 },
@@ -334,6 +340,7 @@ export async function PATCH(request, { params }) {
                     id: result._id,
                     orderId: result.orderId,
                     orderStatus: result.orderStatus,
+                    paymentStatus: result.paymentStatus,
                     cancelledAt: result.cancelledAt,
                     updatedAt: result.updatedAt,
                     timeline: result.timeline,
