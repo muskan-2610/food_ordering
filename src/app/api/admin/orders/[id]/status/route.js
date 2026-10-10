@@ -6,6 +6,12 @@ import { NextResponse } from "next/server";
 const VALID_STATUSES = ["Ordered", "Processing", "On Delivery", "Delivered", "Cancelled"];
 const TERMINAL_STATUSES = ["Delivered", "Cancelled"];
 
+// Forward-only progression for non-terminal statuses.
+// "Cancelled" is a valid side-exit from any non-terminal state and is excluded
+// from this list intentionally -- it is always reachable (by an admin) as long
+// as the order is not already in a terminal state.
+const STATUS_PROGRESSION = ["Ordered", "Processing", "On Delivery", "Delivered"];
+
 // PATCH /api/admin/orders/[id]/status
 export async function PATCH(request, { params }) {
     try {
@@ -44,7 +50,26 @@ export async function PATCH(request, { params }) {
         if (order.orderStatus === newStatus) {
             return NextResponse.json({ success: false, message: "Order is already in status " + newStatus }, { status: 409 });
         }
+        // Forward-only progression guard.
+        // "Cancelled" is always a valid destination from any non-terminal state,
+        // so we skip the direction check for it. For every other target status,
+        // the new position in STATUS_PROGRESSION must be strictly ahead of the
+        // current position (index must increase).
+        if (newStatus !== "Cancelled") {
+            const currentIdx = STATUS_PROGRESSION.indexOf(order.orderStatus);
+            const newIdx = STATUS_PROGRESSION.indexOf(newStatus);
+            if (currentIdx !== -1 && newIdx !== -1 && newIdx <= currentIdx) {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: "Cannot move order backward from \"" + order.orderStatus + "\" to \"" + newStatus + "\"",
+                    },
+                    { status: 409 }
+                );
+            }
+        }
         const now = new Date();
+
         const setFields = { orderStatus: newStatus, updatedAt: now };
         if (newStatus === "Delivered") setFields.deliveredAt = now;
         const result = await orders.findOneAndUpdate(
