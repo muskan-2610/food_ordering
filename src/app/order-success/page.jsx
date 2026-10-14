@@ -174,6 +174,11 @@ export default function OrderSuccessPage() {
               })
             : parsed.date || "Today";
 
+          // Justification: this is the sessionStorage fallback inside a mount-only
+          // effect that also performs an async API fetch as its primary path.
+          // A lazy useState initialiser cannot be used because the async fetch
+          // result is unknown at render time. This fires exactly once.
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setOrder((prev) => ({
             ...prev,
             orderId: parsed.orderId ? (parsed.orderId.startsWith("#") ? parsed.orderId : `#${parsed.orderId}`) : prev.orderId,

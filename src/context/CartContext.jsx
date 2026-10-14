@@ -30,6 +30,11 @@ export function CartProvider({ children }) {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    // Justification: setIsClient(true) is the canonical SSR hydration guard.
+    // localStorage is unavailable during server rendering, so a lazy useState
+    // initialiser cannot be used here. This effect fires exactly once on mount
+    // and never causes cascading renders.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsClient(true);
     const savedCart = localStorage.getItem("savore_cart");
     if (savedCart) {

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import IconButton from "@/components/ui/IconButton";
 import {
@@ -24,6 +24,7 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { totalCount } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -38,11 +39,13 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile drawer on route change
-  useEffect(() => {
+  // Close mobile drawer on route change (idiomatic React render-time state adjustment)
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setMobileMenuOpen(false);
     setSearchOpen(false);
-  }, [pathname]);
+  }
 
   // Don't render customer navbar on /admin routes if in admin mode
   const isAdmin = pathname.startsWith("/admin");
@@ -171,9 +174,7 @@ export default function Navbar() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (searchQuery.trim()) {
-                    window.location.href = `/menu?search=${encodeURIComponent(
-                      searchQuery.trim()
-                    )}`;
+                    router.push(`/menu?search=${encodeURIComponent(searchQuery.trim())}`);
                   }
                 }}
                 className="relative flex items-center"

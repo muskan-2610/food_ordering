@@ -372,6 +372,11 @@ export default function MyOrdersPage() {
         try {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.orderId) {
+            // Justification: merging a just-placed order from sessionStorage into
+            // the orders list on mount. The functional updater form (prev => ...)
+            // is required to check for duplicates, which makes a lazy useState
+            // initialiser impossible. This effect fires exactly once on mount.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setOrders((prev) => {
               // Avoid duplicate insertion
               if (prev.some((o) => o.id === parsed.orderId)) {

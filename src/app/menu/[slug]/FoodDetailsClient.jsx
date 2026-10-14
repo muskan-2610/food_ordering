@@ -172,9 +172,15 @@ export default function FoodDetailsClient({ slug }) {
   const [activeTab, setActiveTab] = useState("description");
   const [added, setAdded]         = useState(false);
 
-  useEffect(() => {
-    setSelectedImg(0); setQty(1); setAdded(false);
-  }, [slug]);
+  // Resets image-gallery index, quantity picker, and add-to-cart
+  // confirmation state when navigating between food detail pages (slug change).
+  const [prevSlug, setPrevSlug] = useState(slug);
+  if (prevSlug !== slug) {
+    setPrevSlug(slug);
+    setSelectedImg(0);
+    setQty(1);
+    setAdded(false);
+  }
 
   /* ── 404 ── */
   if (!food) {
