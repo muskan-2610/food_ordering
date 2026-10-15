@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CloseIcon } from "@/components/ui/Icons";
+import {
+  GALLERY_ITEMS as DEFAULT_GALLERY_ITEMS,
+  GALLERY_FILTER_CATEGORIES,
+} from "@/data/galleryData";
 
 /* ── Inline SVG Decorative Icons & Elements ──────────────────── */
 function HeartUnderlineIcon({ className = "w-20 h-12" }) {
@@ -40,146 +44,62 @@ function ArrowDiagonalIcon({ className = "w-4 h-4" }) {
   );
 }
 
-/* ── 12 Curated Gallery Items Matching Figma #108:3015 ─────────── */
-const GALLERY_ITEMS = [
-  {
-    id: "our-dishes",
-    title: "Our Dishes",
-    categories: ["Food", "Restaurant"],
-    image: "/assets/gallery_1.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "restaurant-ambience",
-    title: "Restaurant Ambience",
-    categories: ["Ambience", "Restaurant"],
-    image: "/assets/photo_9b0f88.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "chefs-specials",
-    title: "Chef’s Specials",
-    categories: ["Food"],
-    image: "/assets/photo_ad3148.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "beverages",
-    title: "Beverages",
-    categories: ["Beverages"],
-    image: "/assets/photo_a38a4b.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "indoor-seating",
-    title: "Indoor Seating",
-    categories: ["Ambience", "Restaurant"],
-    image: "/assets/photo_2d8bab.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "fresh-healthy",
-    title: "Fresh & Healthy",
-    categories: ["Food"],
-    image: "/assets/photo_14417f.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "behind-the-kitchen",
-    title: "Behind The Kitchen",
-    categories: ["Kitchen", "Restaurant"],
-    image: "/assets/restaurant_interior.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "desserts",
-    title: "Desserts",
-    categories: ["Desserts", "Food"],
-    image: "/assets/photo_bb3d87.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "outdoor-seating",
-    title: "Outdoor Seating",
-    categories: ["Ambience", "Restaurant"],
-    image: "/assets/gallery_4.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "food-variety",
-    title: "Food Variety",
-    categories: ["Food"],
-    image: "/assets/gallery_2.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "our-decor",
-    title: "Our Decor",
-    categories: ["Ambience", "Restaurant"],
-    image: "/assets/photo_002b23.png",
-    aspectDesktop: "col-span-1",
-  },
-  {
-    id: "special-moments",
-    title: "Special Moments",
-    categories: ["Events", "Restaurant"],
-    image: "/assets/photo_7a1371.png",
-    aspectDesktop: "col-span-1",
-  },
-];
-
-/* ── Available Filters Matching Figma #108:3059 ───────────────── */
-const FILTER_CATEGORIES = [
-  "All",
-  "Restaurant",
-  "Food",
-  "Kitchen",
-  "Ambience",
-  "Beverages",
-  "Desserts",
-  "Events",
-];
-
 export default function GalleryPage() {
+  const [galleryItems, setGalleryItems] = useState(DEFAULT_GALLERY_ITEMS);
   const [activeFilter, setActiveFilter] = useState("All");
   const [lightboxItem, setLightboxItem] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Fetch gallery items from MongoDB API route
+  useEffect(() => {
+    let isMounted = true;
+    async function loadGallery() {
+      try {
+        const res = await fetch("/api/gallery");
+        if (res.ok) {
+          const data = await res.json();
+          if (
+            data.success &&
+            Array.isArray(data.gallery) &&
+            data.gallery.length > 0
+          ) {
+            if (isMounted) setGalleryItems(data.gallery);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to load gallery from MongoDB API:", err);
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    }
+    loadGallery();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   /* Filter items based on selected category */
-  const filteredItems = GALLERY_ITEMS.filter((item) => {
+  const filteredItems = galleryItems.filter((item) => {
     if (activeFilter === "All") return true;
-    return item.categories.includes(activeFilter);
+    if (item.category === activeFilter) return true;
+    if (Array.isArray(item.categories) && item.categories.includes(activeFilter)) {
+      return true;
+    }
+    return false;
   });
 
   return (
     <div className="min-h-screen bg-[#F8F2E7] relative overflow-x-hidden selection:bg-[#C8965B]/20 pb-20">
       {/* ── Background Paper Texture Overlay (#108:3016) ──────── */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-30 z-0"
-        style={{
-          backgroundImage:
-            "url('/assets/photo_free_paper_texture_425378.png')",
-          backgroundSize: "cover",
-          backgroundRepeat: "repeat",
-        }}
-      />
+      <div className="absolute inset-0 pointer-events-none opacity-30 z-0" />
 
       {/* ── Top-Right Decorative Plate & Herbs (#108:3048) ────── */}
-      <div className="hidden xl:block absolute right-0 top-12 pointer-events-none opacity-80 z-10 w-[240px] h-[300px]">
+      <div className="hidden xl:block absolute right-0 top-12 pointer-events-none opacity-80 z-10 w-[340px] h-[300px]">
         <Image
           src="/assets/decorative_plate_and_basil_dd8021.png"
           alt=""
           fill
           className="object-contain object-right-top"
-        />
-      </div>
-
-      {/* ── Floating Basil Leaf Accent (#108:3055) ────────────── */}
-      <div className="hidden lg:block absolute right-72 top-48 pointer-events-none opacity-70 z-10 w-16 h-16">
-        <Image
-          src="/assets/floating_basil.png"
-          alt=""
-          fill
-          className="object-contain"
         />
       </div>
 
@@ -210,7 +130,7 @@ export default function GalleryPage() {
                 fontSize: "clamp(38px, 6vw, 98px)",
               }}
             >
-              Our <span className="text-[#96501F]">Food</span> Gallery
+              Our <span className="text-[#96501F]">Restaurant</span> Gallery
             </h1>
 
             {/* Subtitle (#108:3054, Arimo 27px) */}
@@ -218,7 +138,7 @@ export default function GalleryPage() {
               className="text-[#777B70] text-base sm:text-xl lg:text-[25px] leading-relaxed max-w-3xl"
               style={{ fontFamily: "Arimo, Inter, sans-serif" }}
             >
-              A glimpse of our delicious journey — food, ambience, and the
+              A glimpse into the elegance, dining spaces, and architectural
               moments that make Savoré special.
             </p>
           </div>
@@ -246,7 +166,7 @@ export default function GalleryPage() {
         {/* ======================================================= */}
         <div className="mt-10 sm:mt-14 pb-4 overflow-x-auto scrollbar-none">
           <div className="flex items-center gap-3 sm:gap-4 min-w-max">
-            {FILTER_CATEGORIES.map((category) => {
+            {GALLERY_FILTER_CATEGORIES.map((category) => {
               const isActive = activeFilter === category;
 
               return (
@@ -283,52 +203,63 @@ export default function GalleryPage() {
               No images found in this category
             </h3>
             <p className="text-sm text-[#777B70] mb-6">
-              Try exploring other gallery filters above to see more moments.
+              Try exploring other gallery filters above to see more spaces.
             </p>
             <button
               type="button"
               onClick={() => setActiveFilter("All")}
-              className="px-6 py-2.5 rounded-full bg-[#263F1B] text-white text-sm font-semibold"
+              className="px-6 py-2.5 rounded-full bg-[#263F1B] text-white text-sm font-semibold hover:bg-[#1a2d12] transition-colors"
             >
               View All Photos
             </button>
           </div>
         ) : (
-          /* Gallery Cards Grid */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {filteredItems.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => setLightboxItem(item)}
-                className="group relative h-[240px] sm:h-[238px] rounded-[16px] overflow-hidden border border-[#61543C]/25 hover:border-[#263F1B] hover:border-2 transition-all cursor-pointer shadow-2xs"
-              >
-                {/* Photo Image */}
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                />
+          /* Gallery Cards Grid - Responsive mobile (1-col), tablet (2-col), desktop (3-col / 4-col) */
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {filteredItems.map((item) => {
+              const imageSrc = item.imageUrl || item.image;
+              const altText = item.altText || item.alt || item.title;
 
-                {/* Bottom Scrim Gradient (#108:3080) */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent group-hover:from-black/85 transition-opacity" />
+              return (
+                <div
+                  key={item.slug || item.id || item._id}
+                  onClick={() => setLightboxItem(item)}
+                  className="group relative h-[250px] sm:h-[260px] md:h-[280px] rounded-[18px] overflow-hidden border border-[#61543C]/25 hover:border-[#263F1B] hover:border-2 transition-all cursor-pointer shadow-xs hover:shadow-md"
+                >
+                  {/* Photo Image */}
+                  <Image
+                    src={imageSrc}
+                    alt={altText}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
 
-                {/* Bottom Caption and Action Button (#108:3081) */}
-                <div className="absolute left-0 right-0 bottom-0 p-4 sm:p-5 flex items-center justify-between">
-                  <h3
-                    className="font-sans font-medium text-white text-base sm:text-lg lg:text-[19px] tracking-wide truncate pr-2 select-none"
-                    style={{ fontFamily: "Arimo, Inter, sans-serif" }}
-                  >
-                    {item.title}
-                  </h3>
+                  {/* Bottom Scrim Gradient (#108:3080) */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent group-hover:from-black/90 transition-opacity" />
 
-                  {/* Glass Arrow Button (#108:3250) */}
-                  <div className="w-[37px] h-[37px] rounded-full border border-white/75 bg-black/20 backdrop-blur-2xs flex items-center justify-center text-white flex-shrink-0 group-hover:bg-[#263F1B] group-hover:border-[#263F1B] transition-colors shadow-xs">
-                    <ArrowDiagonalIcon className="w-4 h-4" />
+                  {/* Bottom Caption and Action Button (#108:3081) */}
+                  <div className="absolute left-0 right-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-2">
+                    <div className="flex-1 min-w-0 pr-2">
+                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#D9BB95] mb-1">
+                        {item.category}
+                      </span>
+                      <h3
+                        className="font-sans font-medium text-white text-base sm:text-lg lg:text-[18px] tracking-wide truncate select-none leading-snug"
+                        style={{ fontFamily: "Arimo, Inter, sans-serif" }}
+                      >
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    {/* Glass Arrow Button (#108:3250) */}
+                    <div className="w-[37px] h-[37px] rounded-full border border-white/75 bg-black/20 backdrop-blur-2xs flex items-center justify-center text-white flex-shrink-0 group-hover:bg-[#263F1B] group-hover:border-[#263F1B] transition-colors shadow-xs">
+                      <ArrowDiagonalIcon className="w-4 h-4" />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -339,7 +270,7 @@ export default function GalleryPage() {
               className="font-serif font-bold text-2xl sm:text-3xl text-[#0D130B] mb-2"
               style={{ fontFamily: "Playfair Display, Lora, serif" }}
             >
-              Inspired by our culinary gallery?
+              Inspired by our ambience & dining spaces?
             </h3>
             <p
               className="text-sm sm:text-base text-[#777B70]"
@@ -385,26 +316,30 @@ export default function GalleryPage() {
             </button>
 
             {/* Expanded Photo */}
-            <div className="relative w-full h-[360px] sm:h-[500px] bg-black">
+            <div className="relative w-full h-[360px] sm:h-[520px] bg-black">
               <Image
-                src={lightboxItem.image}
-                alt={lightboxItem.title}
+                src={lightboxItem.imageUrl || lightboxItem.image}
+                alt={lightboxItem.altText || lightboxItem.alt || lightboxItem.title}
                 fill
                 className="object-contain"
+                priority
               />
             </div>
 
             {/* Modal Caption & Details */}
             <div className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#96501F]">
+                  {lightboxItem.category}
+                </span>
                 <h3
-                  className="font-serif font-bold text-2xl text-[#0D130B]"
+                  className="font-serif font-bold text-2xl text-[#0D130B] mt-0.5"
                   style={{ fontFamily: "Playfair Display, Lora, serif" }}
                 >
                   {lightboxItem.title}
                 </h3>
                 <div className="flex flex-wrap gap-2 mt-2">
-                  {lightboxItem.categories.map((cat) => (
+                  {(lightboxItem.categories || [lightboxItem.category]).map((cat) => (
                     <span
                       key={cat}
                       className="px-3 py-1 rounded-full bg-[#E8EBDC] text-[#263F1B] text-xs font-semibold"
