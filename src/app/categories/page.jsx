@@ -13,58 +13,58 @@ const CATEGORIES_DATA = [
     id: "pizza",
     name: "Pizza",
     slug: "pizza",
-    image: "/assets/dish_pizza.png",
-    count: "12 Dishes",
+    image: "/assets/foods/pizza/01_margherita_pizza.jpg",
+    
   },
   {
     id: "burgers",
     name: "Burger",
     slug: "burgers",
-    image: "/assets/hero_food.png",
-    count: "6 Dishes",
+    image: "/assets/foods/burgers/farmhouse_truffle_burger.jpg",
+    
   },
   {
     id: "pasta",
     name: "Pasta",
     slug: "pasta",
-    image: "/assets/category_banner.png",
-    count: "8 Dishes",
+    image: "/assets/foods/pasta/creamy_alfredo_fettuccine.jpg",
+   
   },
   {
     id: "indian",
     name: "Indian",
     slug: "indian",
-    image: "/assets/restaurant_interior.png",
-    count: "14 Dishes",
+    image: "/assets/foods/indian/royal_dum_veg_biryani.jpg",
+    
   },
   // Row 2
   {
     id: "chinese",
     name: "Chinese",
     slug: "chinese",
-    image: "/assets/category_chinese.png",
-    count: "10 Dishes",
+    image: "/assets/foods/chinese/04_Spicy_Garlic_Noodles.jpg",
+    
   },
   {
     id: "beverages",
     name: "Beverages",
     slug: "beverages",
-    image: "/assets/dessert.png",
-    count: "15 Drinks",
+    image: "/assets/photo_a38a4b.png",
+    
   },
   {
     id: "desserts",
     name: "Desserts",
     slug: "desserts",
-    image: "/assets/category_desserts.png",
-    count: "9 Sweets",
+    image: "/assets/foods/deserts/01_chocolate_cake.jpg",
+   
   },
   {
     id: "snacks",
     name: "Snacks",
     slug: "snacks",
     image: "/assets/category_snacks.png",
-    count: "7 Bites",
+    
   },
 ];
 
@@ -244,14 +244,7 @@ export default function CategoriesPage() {
   return (
     <div className="min-h-screen bg-[#F8F0E3] relative overflow-x-hidden selection:bg-[#C8965B]/20">
       {/* ── Background Paper Texture Overlay ─────────────────── */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-25 z-0"
-        style={{
-          backgroundImage: "url('/assets/photo_free_paper_texture_425378.png')",
-          backgroundSize: "cover",
-          backgroundRepeat: "repeat",
-        }}
-      />
+
 
       {/* ── Figma Decorative Photography Elements ───────────── */}
       {/* Left Top / Middle: Lower basil leaves (#83:14892, 58x166) */}
@@ -272,12 +265,7 @@ export default function CategoriesPage() {
         className="hidden lg:block absolute left-0 bottom-10 pointer-events-none opacity-85 z-10"
         style={{ width: "220px", height: "268px" }}
       >
-        <Image
-          src="/assets/tomato_scene.png"
-          alt=""
-          fill
-          className="object-contain object-left-bottom"
-        />
+
       </div>
 
       {/* Right Top: Upper basil leaves (#83:14888, 120x200) */}
@@ -285,12 +273,7 @@ export default function CategoriesPage() {
         className="hidden xl:block absolute right-0 top-[120px] pointer-events-none opacity-75 z-10"
         style={{ width: "120px", height: "200px" }}
       >
-        <Image
-          src="/assets/decorative_basil.png"
-          alt=""
-          fill
-          className="object-contain object-right-top"
-        />
+
       </div>
 
       {/* Right Middle: Floating basil leaf (#83:14889, 140x144) */}
@@ -298,12 +281,7 @@ export default function CategoriesPage() {
         className="hidden xl:block absolute right-6 top-[340px] pointer-events-none opacity-70 z-10"
         style={{ width: "140px", height: "144px" }}
       >
-        <Image
-          src="/assets/floating_basil.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
+  
       </div>
 
       {/* Right Bottom: Chilli and linen scene (#83:14893, 220x336) */}
@@ -311,12 +289,7 @@ export default function CategoriesPage() {
         className="hidden lg:block absolute right-0 bottom-6 pointer-events-none opacity-85 z-10"
         style={{ width: "220px", height: "336px" }}
       >
-        <Image
-          src="/assets/chilli_scene.png"
-          alt=""
-          fill
-          className="object-contain object-right-bottom"
-        />
+
       </div>
 
       {/* ── Main Container (Figma 1600px layout width) ──────── */}

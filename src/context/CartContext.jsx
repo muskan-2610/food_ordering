@@ -13,7 +13,7 @@ export const initialCartItems = [
     slug: "veg-fried-rice",
     price: 180,
     quantity: 1,
-    image: "/assets/dish_pizza.png",
+    image: "/assets/foods/chinese/veg_fried_rice.jpg",
     description: "Classic stir-fried rice tossed with fresh garden vegetables and authentic seasonings.",
     isVeg: true,
     rating: 4.8,

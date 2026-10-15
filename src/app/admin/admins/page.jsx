@@ -218,6 +218,34 @@ function DeleteIcon() {
     );
 }
 
+function MenuIcon() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+        >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    );
+}
+
+function CloseIcon() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+        >
+            <path d="M6 6l12 12M6 18L18 6" />
+        </svg>
+    );
+}
+
 
 /* =========================================================
    ROLE BADGE
@@ -251,8 +279,8 @@ function StatusBadge({ status }) {
     return (
         <span
             className={`inline-flex rounded-full px-3 py-1.5 text-[9px] font-semibold ${active
-                    ? "bg-[#e4f0e2] text-[#50734d]"
-                    : "bg-[#f0e5df] text-[#95604f]"
+                ? "bg-[#e4f0e2] text-[#50734d]"
+                : "bg-[#f0e5df] text-[#95604f]"
                 }`}
         >
             {status}
@@ -268,6 +296,7 @@ function StatusBadge({ status }) {
 export default function ManageAdminsPage() {
     const [admins, setAdmins] = useState(initialAdmins);
     const [search, setSearch] = useState("");
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const filteredAdmins = admins.filter((admin) => {
         const searchText = search.toLowerCase();
@@ -289,6 +318,146 @@ export default function ManageAdminsPage() {
         <main className="min-h-screen bg-[#f2eee6] text-[#302821]">
 
             <div className="flex min-h-screen">
+
+                {/* =================================================
+                    MOBILE SIDEBAR (DRAWER)
+                ================================================== */}
+                {mobileMenuOpen && (
+                    <div
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="fixed inset-0 bg-black/50 z-40 md:hidden transition-opacity"
+                    />
+                )}
+
+                <aside
+                    className={`fixed inset-y-0 left-0 z-50 w-[260px] flex flex-col bg-[#30231c] text-[#eee4d7] transform transition-transform duration-300 ease-in-out md:hidden ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+                        }`}
+                >
+                    {/* LOGO & CLOSE */}
+                    <div className="px-6 pt-6 pb-7 border-b border-[#514037] flex items-center justify-between">
+                        <Link
+                            href="/"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex items-center gap-3"
+                        >
+                            <div className="w-10 h-10 rounded-full bg-[#c49a69] text-[#30231c] flex items-center justify-center">
+                                <span className="font-serif text-[19px] font-bold">
+                                    S
+                                </span>
+                            </div>
+                            <div>
+                                <p className="font-serif text-[19px] leading-none">
+                                    Savoré
+                                </p>
+                                <p className="mt-1.5 text-[7px] tracking-[0.17em] text-[#bcae9f]">
+                                    RESTAURANT &amp; KITCHEN
+                                </p>
+                            </div>
+                        </Link>
+
+                        <button
+                            type="button"
+                            onClick={() => setMobileMenuOpen(false)}
+                            aria-label="Close navigation menu"
+                            className="p-1 rounded-[6px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                        >
+                            <CloseIcon />
+                        </button>
+                    </div>
+
+                    {/* NAVIGATION */}
+                    <nav className="flex-1 px-4 py-6 overflow-y-auto">
+                        <p className="px-3 mb-3 text-[9px] uppercase tracking-[0.18em] text-[#8f7d6d]">
+                            Main Menu
+                        </p>
+
+                        <div className="space-y-1.5">
+                            <Link
+                                href="/admin"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <DashboardIcon />
+                                Dashboard
+                            </Link>
+
+                            <Link
+                                href="/admin/admins"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] bg-[#61422f] px-3.5 py-3 text-[12px] font-semibold text-white"
+                            >
+                                <UsersIcon />
+                                Manage Admin
+                            </Link>
+
+                            <Link
+                                href="/admin/categories"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <CategoryIcon />
+                                Categories
+                            </Link>
+
+                            <Link
+                                href="/admin/foods"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <FoodIcon />
+                                Food Items
+                            </Link>
+
+                            <Link
+                                href="/admin/orders"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <OrderIcon />
+                                Orders
+                            </Link>
+                        </div>
+
+                        <p className="px-3 mt-9 mb-3 text-[9px] uppercase tracking-[0.18em] text-[#8f7d6d]">
+                            System
+                        </p>
+
+                        <div className="space-y-1.5">
+                            <Link
+                                href="#"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <SettingsIcon />
+                                Settings
+                            </Link>
+
+                            <Link
+                                href="/admin/login"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <LogoutIcon />
+                                Logout
+                            </Link>
+                        </div>
+                    </nav>
+
+                    {/* SIDEBAR BOTTOM */}
+                    <div className="p-5 border-t border-[#514037]">
+                        <div className="rounded-[10px] bg-[#3b2b23] p-3.5">
+                            <p className="text-[9px] text-[#9f8c7b]">
+                                Logged in as
+                            </p>
+                            <p className="mt-1 text-[12px] font-semibold text-[#eee5d9]">
+                                Admin
+                            </p>
+                            <p className="mt-1 text-[9px] text-[#9f8c7b]">
+                                admin@savore.com
+                            </p>
+                        </div>
+                    </div>
+                </aside>
 
                 {/* =================================================
             SIDEBAR
@@ -429,22 +598,35 @@ export default function ManageAdminsPage() {
 
                     {/* HEADER */}
 
-                    <header className="h-[72px] bg-[#fffdf8] border-b border-[#e3dbcf] flex items-center justify-between px-5 sm:px-8 lg:px-10">
+                    <header className="h-[72px] bg-[#fffdf8] border-b border-[#e3dbcf] flex items-center justify-between px-4 sm:px-8 lg:px-10">
 
-                        <div>
+                        <div className="flex items-center gap-3 min-w-0">
 
-                            <p className="text-[10px] text-[#948a80]">
-                                Savoré / Admin / Admin Management
-                            </p>
+                            <button
+                                type="button"
+                                onClick={() => setMobileMenuOpen(true)}
+                                aria-label="Open mobile navigation menu"
+                                className="md:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px] border border-[#d6cdc0] text-[#302821] hover:bg-[#ede5d8] transition"
+                            >
+                                <MenuIcon />
+                            </button>
 
-                            <h1 className="mt-1.5 font-serif text-[25px] leading-none text-[#302821]">
-                                Manage Admins
-                            </h1>
+                            <div className="min-w-0">
+
+                                <p className="text-[10px] text-[#948a80]">
+                                    Savoré / Admin / Admin Management
+                                </p>
+
+                                <h1 className="mt-1 font-serif text-[20px] sm:text-[25px] leading-none text-[#302821] truncate">
+                                    Manage Admins
+                                </h1>
+
+                            </div>
 
                         </div>
 
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 shrink-0">
 
                             {/* SEARCH */}
 
@@ -480,19 +662,19 @@ export default function ManageAdminsPage() {
               BODY
           ================================================== */}
 
-                    <div className="p-5 sm:p-8 lg:p-10">
+                    <div className="p-4 sm:p-6 lg:p-8 xl:p-10">
 
                         {/* TITLE + ADD BUTTON */}
 
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 
                             <div>
 
-                                <h2 className="font-serif text-[23px] text-[#302821]">
+                                <h2 className="font-serif text-[21px] sm:text-[23px] text-[#302821]">
                                     Admin Management
                                 </h2>
 
-                                <p className="mt-2 text-[11px] text-[#958c84]">
+                                <p className="mt-1.5 text-[11px] text-[#958c84]">
                                     Add, edit and manage administrator accounts.
                                 </p>
 
@@ -502,6 +684,8 @@ export default function ManageAdminsPage() {
                             <button
                                 type="button"
                                 className="
+                  w-full
+                  sm:w-auto
                   inline-flex
                   items-center
                   justify-center
@@ -529,17 +713,17 @@ export default function ManageAdminsPage() {
                 SUMMARY
             ================================================== */}
 
-                        <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
                             {/* TOTAL */}
 
-                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-4">
+                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-3.5 sm:p-4">
 
                                 <p className="text-[10px] text-[#918981]">
                                     Total Admins
                                 </p>
 
-                                <p className="mt-2 text-[24px] font-semibold text-[#332a24]">
+                                <p className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#332a24]">
                                     {admins.length}
                                 </p>
 
@@ -548,13 +732,13 @@ export default function ManageAdminsPage() {
 
                             {/* ACTIVE */}
 
-                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-4">
+                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-3.5 sm:p-4">
 
                                 <p className="text-[10px] text-[#918981]">
                                     Active Admins
                                 </p>
 
-                                <p className="mt-2 text-[24px] font-semibold text-[#55744f]">
+                                <p className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#55744f]">
                                     {
                                         admins.filter(
                                             (admin) =>
@@ -568,13 +752,13 @@ export default function ManageAdminsPage() {
 
                             {/* MANAGERS */}
 
-                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-4">
+                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-3.5 sm:p-4">
 
                                 <p className="text-[10px] text-[#918981]">
                                     Managers
                                 </p>
 
-                                <p className="mt-2 text-[24px] font-semibold text-[#765033]">
+                                <p className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#765033]">
                                     {
                                         admins.filter(
                                             (admin) =>
@@ -588,13 +772,13 @@ export default function ManageAdminsPage() {
 
                             {/* STAFF */}
 
-                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-4">
+                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-3.5 sm:p-4">
 
                                 <p className="text-[10px] text-[#918981]">
                                     Staff
                                 </p>
 
-                                <p className="mt-2 text-[24px] font-semibold text-[#706a63]">
+                                <p className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#706a63]">
                                     {
                                         admins.filter(
                                             (admin) =>
@@ -613,11 +797,13 @@ export default function ManageAdminsPage() {
             ================================================== */}
 
                         <div className="mt-6 overflow-hidden rounded-[12px] border border-[#e1d9ce] bg-[#fffdf8]">
+                            <div className="overflow-x-auto scrollbar-thin">
+                                <div className="min-w-0 md:min-w-[620px]">
 
-                            {/* TABLE HEADER */}
+                                    {/* TABLE HEADER */}
 
-                            <div
-                                className="
+                                    <div
+                                        className="
                   hidden
                   md:grid
                   grid-cols-[1.7fr_1.7fr_1fr_100px_90px]
@@ -634,38 +820,38 @@ export default function ManageAdminsPage() {
                   tracking-[0.08em]
                   text-[#81776e]
                 "
-                            >
+                                    >
 
-                                <span>
-                                    Admin
-                                </span>
+                                        <span>
+                                            Admin
+                                        </span>
 
-                                <span>
-                                    Email
-                                </span>
+                                        <span>
+                                            Email
+                                        </span>
 
-                                <span>
-                                    Role
-                                </span>
+                                        <span>
+                                            Role
+                                        </span>
 
-                                <span>
-                                    Status
-                                </span>
+                                        <span>
+                                            Status
+                                        </span>
 
-                                <span className="text-right">
-                                    Action
-                                </span>
+                                        <span className="text-right">
+                                            Action
+                                        </span>
 
-                            </div>
+                                    </div>
 
 
-                            {/* ADMIN ROWS */}
+                                    {/* ADMIN ROWS */}
 
-                            {filteredAdmins.map((admin) => (
+                                    {filteredAdmins.map((admin) => (
 
-                                <div
-                                    key={admin.id}
-                                    className="
+                                        <div
+                                            key={admin.id}
+                                            className="
                     grid
                     grid-cols-1
                     md:grid-cols-[1.7fr_1.7fr_1fr_100px_90px]
@@ -680,68 +866,68 @@ export default function ManageAdminsPage() {
                     hover:bg-[#fcf9f3]
                     transition
                   "
-                                >
+                                        >
 
-                                    {/* ADMIN */}
+                                            {/* ADMIN */}
 
-                                    <div className="flex items-center gap-3">
+                                            <div className="flex items-center gap-3">
 
-                                        <div className="w-11 h-11 shrink-0 rounded-full bg-[#e8ddd0] text-[#684833] flex items-center justify-center text-[12px] font-semibold">
-                                            {admin.avatar}
-                                        </div>
+                                                <div className="w-11 h-11 shrink-0 rounded-full bg-[#e8ddd0] text-[#684833] flex items-center justify-center text-[12px] font-semibold">
+                                                    {admin.avatar}
+                                                </div>
 
-                                        <div>
+                                                <div>
 
-                                            <p className="text-[12px] font-semibold text-[#3a3029]">
-                                                {admin.name}
-                                            </p>
+                                                    <p className="text-[12px] font-semibold text-[#3a3029]">
+                                                        {admin.name}
+                                                    </p>
 
-                                            <p className="mt-1 text-[9px] text-[#9a9189]">
-                                                Administrator
-                                            </p>
+                                                    <p className="mt-1 text-[9px] text-[#9a9189]">
+                                                        Administrator
+                                                    </p>
 
-                                        </div>
+                                                </div>
 
-                                    </div>
-
-
-                                    {/* EMAIL */}
-
-                                    <div>
-
-                                        <span className="text-[11px] text-[#696159] break-all">
-                                            {admin.email}
-                                        </span>
-
-                                    </div>
+                                            </div>
 
 
-                                    {/* ROLE */}
+                                            {/* EMAIL */}
 
-                                    <div>
+                                            <div>
 
-                                        <RoleBadge role={admin.role} />
+                                                <span className="text-[11px] text-[#696159] break-all">
+                                                    {admin.email}
+                                                </span>
 
-                                    </div>
-
-
-                                    {/* STATUS */}
-
-                                    <div>
-
-                                        <StatusBadge status={admin.status} />
-
-                                    </div>
+                                            </div>
 
 
-                                    {/* ACTIONS */}
+                                            {/* ROLE */}
 
-                                    <div className="flex items-center justify-start md:justify-end gap-2">
+                                            <div>
 
-                                        <button
-                                            type="button"
-                                            title="Edit Admin"
-                                            className="
+                                                <RoleBadge role={admin.role} />
+
+                                            </div>
+
+
+                                            {/* STATUS */}
+
+                                            <div>
+
+                                                <StatusBadge status={admin.status} />
+
+                                            </div>
+
+
+                                            {/* ACTIONS */}
+
+                                            <div className="flex items-center justify-start md:justify-end gap-2">
+
+                                                <button
+                                                    type="button"
+                                                    title="Edit Admin"
+                                                    className="
                         flex
                         h-8
                         w-8
@@ -755,18 +941,18 @@ export default function ManageAdminsPage() {
                         hover:bg-[#f3ece2]
                         transition
                       "
-                                        >
-                                            <EditIcon />
-                                        </button>
+                                                >
+                                                    <EditIcon />
+                                                </button>
 
 
-                                        <button
-                                            type="button"
-                                            title="Delete Admin"
-                                            onClick={() =>
-                                                deleteAdmin(admin.id)
-                                            }
-                                            className="
+                                                <button
+                                                    type="button"
+                                                    title="Delete Admin"
+                                                    onClick={() =>
+                                                        deleteAdmin(admin.id)
+                                                    }
+                                                    className="
                         flex
                         h-8
                         w-8
@@ -780,35 +966,37 @@ export default function ManageAdminsPage() {
                         hover:bg-[#f7e8e4]
                         transition
                       "
-                                        >
-                                            <DeleteIcon />
-                                        </button>
+                                                >
+                                                    <DeleteIcon />
+                                                </button>
 
-                                    </div>
+                                            </div>
+
+                                        </div>
+
+                                    ))}
+
+
+                                    {/* EMPTY */}
+
+                                    {filteredAdmins.length === 0 && (
+
+                                        <div className="py-16 text-center">
+
+                                            <p className="font-serif text-[22px] text-[#54483f]">
+                                                No admins found
+                                            </p>
+
+                                            <p className="mt-2 text-[11px] text-[#999087]">
+                                                Try searching for another admin.
+                                            </p>
+
+                                        </div>
+
+                                    )}
 
                                 </div>
-
-                            ))}
-
-
-                            {/* EMPTY */}
-
-                            {filteredAdmins.length === 0 && (
-
-                                <div className="py-16 text-center">
-
-                                    <p className="font-serif text-[22px] text-[#54483f]">
-                                        No admins found
-                                    </p>
-
-                                    <p className="mt-2 text-[11px] text-[#999087]">
-                                        Try searching for another admin.
-                                    </p>
-
-                                </div>
-
-                            )}
-
+                            </div>
                         </div>
 
 

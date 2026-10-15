@@ -54,6 +54,34 @@ const initialOrders = [
    ICONS
 ========================================================= */
 
+function MenuIcon() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+        >
+            <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+function CloseIcon() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+        >
+            <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+    );
+}
+
 function DashboardIcon() {
     return (
         <svg
@@ -242,6 +270,7 @@ export default function ManageOrdersPage() {
     const [orders, setOrders] = useState(initialOrders);
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState("All Status");
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const filteredOrders = orders.filter((order) => {
         const searchText = search.toLowerCase();
@@ -264,8 +293,151 @@ export default function ManageOrdersPage() {
             <div className="flex min-h-screen">
 
                 {/* =================================================
-            SIDEBAR
-        ================================================== */}
+                    MOBILE SIDEBAR BACKDROP & DRAWER
+                ================================================== */}
+
+                {mobileMenuOpen && (
+                    <div
+                        className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs md:hidden"
+                        onClick={() => setMobileMenuOpen(false)}
+                    />
+                )}
+
+                <aside
+                    className={`fixed inset-y-0 left-0 z-50 w-[260px] flex flex-col bg-[#30231c] text-[#eee4d7] md:hidden transform transition-transform duration-300 ease-in-out shadow-2xl ${
+                        mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+                    }`}
+                >
+                    {/* LOGO */}
+                    <div className="px-6 pt-6 pb-6 border-b border-[#514037] flex items-center justify-between">
+                        <Link
+                            href="/"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex items-center gap-3"
+                        >
+                            <div className="w-10 h-10 rounded-full bg-[#c49a69] text-[#30231c] flex items-center justify-center">
+                                <span className="font-serif text-[19px] font-bold">
+                                    S
+                                </span>
+                            </div>
+
+                            <div>
+                                <p className="font-serif text-[19px] leading-none">
+                                    Savoré
+                                </p>
+                                <p className="mt-1.5 text-[7px] tracking-[0.17em] text-[#bcae9f]">
+                                    RESTAURANT &amp; KITCHEN
+                                </p>
+                            </div>
+                        </Link>
+
+                        <button
+                            type="button"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="p-1.5 rounded-lg text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            aria-label="Close navigation"
+                        >
+                            <CloseIcon />
+                        </button>
+                    </div>
+
+                    {/* NAVIGATION */}
+                    <nav className="flex-1 px-4 py-6 overflow-y-auto">
+                        <p className="px-3 mb-3 text-[9px] uppercase tracking-[0.18em] text-[#8f7d6d]">
+                            Main Menu
+                        </p>
+
+                        <div className="space-y-1.5">
+                            <Link
+                                href="/admin"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <DashboardIcon />
+                                Dashboard
+                            </Link>
+
+                            <Link
+                                href="/admin/admins"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <UsersIcon />
+                                Manage Admin
+                            </Link>
+
+                            <Link
+                                href="/admin/categories"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <CategoryIcon />
+                                Categories
+                            </Link>
+
+                            <Link
+                                href="/admin/foods"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <FoodIcon />
+                                Food Items
+                            </Link>
+
+                            <Link
+                                href="/admin/orders"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] bg-[#61422f] px-3.5 py-3 text-[12px] font-semibold text-white"
+                            >
+                                <OrderIcon />
+                                Orders
+                            </Link>
+                        </div>
+
+                        <p className="px-3 mt-9 mb-3 text-[9px] uppercase tracking-[0.18em] text-[#8f7d6d]">
+                            System
+                        </p>
+
+                        <div className="space-y-1.5">
+                            <Link
+                                href="#"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <SettingsIcon />
+                                Settings
+                            </Link>
+
+                            <Link
+                                href="/admin/login"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <LogoutIcon />
+                                Logout
+                            </Link>
+                        </div>
+                    </nav>
+
+                    {/* SIDEBAR BOTTOM */}
+                    <div className="p-5 border-t border-[#514037]">
+                        <div className="rounded-[10px] bg-[#3b2b23] p-3.5">
+                            <p className="text-[9px] text-[#9f8c7b]">
+                                Logged in as
+                            </p>
+                            <p className="mt-1 text-[12px] font-semibold text-[#eee5d9]">
+                                Admin
+                            </p>
+                            <p className="mt-1 text-[9px] text-[#9f8c7b]">
+                                admin@savore.com
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+
+                {/* =================================================
+                    DESKTOP SIDEBAR
+                ================================================== */}
 
                 <aside className="hidden md:flex w-[230px] lg:w-[245px] shrink-0 flex-col bg-[#30231c] text-[#eee4d7]">
 
@@ -402,17 +574,31 @@ export default function ManageOrdersPage() {
 
                     {/* HEADER */}
 
-                    <header className="h-[72px] bg-[#fffdf8] border-b border-[#e3dbcf] flex items-center justify-between px-5 sm:px-8 lg:px-10">
+                    <header className="h-[68px] sm:h-[72px] bg-[#fffdf8] border-b border-[#e3dbcf] flex items-center justify-between px-4 sm:px-8 lg:px-10">
 
-                        <div>
+                        <div className="flex items-center gap-3 min-w-0">
 
-                            <p className="text-[10px] text-[#948a80]">
-                                Savoré / Admin / Orders
-                            </p>
+                            {/* MOBILE MENU TOGGLE */}
+                            <button
+                                type="button"
+                                onClick={() => setMobileMenuOpen(true)}
+                                className="md:hidden flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#ded7cd] bg-white text-[#5e554d] hover:bg-[#f7f2e9] transition shrink-0"
+                                aria-label="Open navigation"
+                            >
+                                <MenuIcon />
+                            </button>
 
-                            <h1 className="mt-1.5 font-serif text-[25px] leading-none text-[#302821]">
-                                Manage Orders
-                            </h1>
+                            <div className="min-w-0">
+
+                                <p className="text-[10px] text-[#948a80]">
+                                    Savoré / Admin / Orders
+                                </p>
+
+                                <h1 className="mt-1 font-serif text-[20px] sm:text-[25px] leading-none text-[#302821] truncate">
+                                    Manage Orders
+                                </h1>
+
+                            </div>
 
                         </div>
 
@@ -453,19 +639,19 @@ export default function ManageOrdersPage() {
               BODY
           ================================================== */}
 
-                    <div className="p-5 sm:p-8 lg:p-10">
+                    <div className="p-4 sm:p-6 lg:p-8 xl:p-10">
 
                         {/* TITLE */}
 
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 
                             <div>
 
-                                <h2 className="font-serif text-[23px] text-[#302821]">
+                                <h2 className="font-serif text-[21px] sm:text-[23px] text-[#302821]">
                                     All Orders
                                 </h2>
 
-                                <p className="mt-2 text-[11px] text-[#958c84]">
+                                <p className="mt-1 sm:mt-2 text-[11px] text-[#958c84]">
                                     View and manage all customer orders.
                                 </p>
 
@@ -481,6 +667,8 @@ export default function ManageOrdersPage() {
                                 }
                                 className="
                   h-11
+                  w-full
+                  sm:w-auto
                   rounded-[7px]
                   border
                   border-[#ddd5ca]
@@ -520,28 +708,28 @@ export default function ManageOrdersPage() {
                 SUMMARY CARDS
             ================================================== */}
 
-                        <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
-                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-4">
+                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-3.5 sm:p-4">
 
                                 <p className="text-[10px] text-[#918981]">
                                     Total Orders
                                 </p>
 
-                                <p className="mt-2 text-[24px] font-semibold text-[#332a24]">
+                                <p className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#332a24]">
                                     {orders.length}
                                 </p>
 
                             </div>
 
 
-                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-4">
+                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-3.5 sm:p-4">
 
                                 <p className="text-[10px] text-[#918981]">
                                     Pending
                                 </p>
 
-                                <p className="mt-2 text-[24px] font-semibold text-[#9a6a32]">
+                                <p className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#9a6a32]">
                                     {
                                         orders.filter(
                                             (order) =>
@@ -553,13 +741,13 @@ export default function ManageOrdersPage() {
                             </div>
 
 
-                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-4">
+                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-3.5 sm:p-4">
 
                                 <p className="text-[10px] text-[#918981]">
                                     On Delivery
                                 </p>
 
-                                <p className="mt-2 text-[24px] font-semibold text-[#9a642f]">
+                                <p className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#9a642f]">
                                     {
                                         orders.filter(
                                             (order) =>
@@ -571,13 +759,13 @@ export default function ManageOrdersPage() {
                             </div>
 
 
-                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-4">
+                            <div className="rounded-[11px] border border-[#e3dcd2] bg-[#fffdf8] p-3.5 sm:p-4">
 
                                 <p className="text-[10px] text-[#918981]">
                                     Delivered
                                 </p>
 
-                                <p className="mt-2 text-[24px] font-semibold text-[#52734e]">
+                                <p className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#52734e]">
                                     {
                                         orders.filter(
                                             (order) =>
@@ -592,206 +780,211 @@ export default function ManageOrdersPage() {
 
 
                         {/* =================================================
-                ORDERS TABLE
+                ORDERS TABLE (Contained Horizontal Scroll)
             ================================================== */}
 
                         <div className="mt-6 overflow-hidden rounded-[12px] border border-[#e1d9ce] bg-[#fffdf8]">
 
-                            {/* TABLE HEADER */}
+                            <div className="overflow-x-auto scrollbar-thin">
 
-                            <div
-                                className="
-                  hidden
-                  md:grid
-                  grid-cols-[95px_1.7fr_1fr_90px_125px_80px]
-                  gap-4
-                  items-center
-                  border-b
-                  border-[#e6dfd5]
-                  bg-[#f7f2e9]
-                  px-5
-                  py-4
-                  text-[9px]
-                  font-semibold
-                  uppercase
-                  tracking-[0.08em]
-                  text-[#81776e]
-                "
-                            >
+                                <div className="min-w-[640px]">
 
-                                <span>
-                                    Order ID
-                                </span>
+                                    {/* TABLE HEADER */}
 
-                                <span>
-                                    Customer
-                                </span>
+                                    <div
+                                        className="
+                          grid
+                          grid-cols-[100px_1.7fr_1fr_90px_125px_80px]
+                          gap-4
+                          items-center
+                          border-b
+                          border-[#e6dfd5]
+                          bg-[#f7f2e9]
+                          px-5
+                          py-4
+                          text-[9px]
+                          font-semibold
+                          uppercase
+                          tracking-[0.08em]
+                          text-[#81776e]
+                        "
+                                    >
 
-                                <span>
-                                    Category
-                                </span>
+                                        <span>
+                                            Order ID
+                                        </span>
 
-                                <span>
-                                    Total
-                                </span>
+                                        <span>
+                                            Customer
+                                        </span>
 
-                                <span>
-                                    Status
-                                </span>
+                                        <span>
+                                            Category
+                                        </span>
 
-                                <span className="text-right">
-                                    Action
-                                </span>
+                                        <span>
+                                            Total
+                                        </span>
 
-                            </div>
+                                        <span>
+                                            Status
+                                        </span>
 
-
-                            {/* ORDER ROWS */}
-
-                            {filteredOrders.map((order) => (
-
-                                <div
-                                    key={order.id}
-                                    className="
-                    grid
-                    grid-cols-1
-                    md:grid-cols-[95px_1.7fr_1fr_90px_125px_80px]
-                    gap-3
-                    md:gap-4
-                    items-center
-                    border-b
-                    border-[#eee8df]
-                    px-5
-                    py-4
-                    last:border-b-0
-                    hover:bg-[#fcf9f3]
-                    transition
-                  "
-                                >
-
-                                    {/* ORDER ID */}
-
-                                    <div>
-
-                                        <span className="text-[10px] font-semibold text-[#5d4939]">
-                                            {order.id}
+                                        <span className="text-right">
+                                            Action
                                         </span>
 
                                     </div>
 
 
-                                    {/* CUSTOMER */}
+                                    {/* ORDER ROWS */}
 
-                                    <div className="flex items-center gap-3">
+                                    {filteredOrders.map((order) => (
 
-                                        <div className="w-10 h-10 shrink-0 rounded-full bg-[#e8ddd0] text-[#684833] flex items-center justify-center text-[11px] font-semibold">
-                                            {order.avatar}
+                                        <div
+                                            key={order.id}
+                                            className="
+                            grid
+                            grid-cols-[100px_1.7fr_1fr_90px_125px_80px]
+                            gap-4
+                            items-center
+                            border-b
+                            border-[#eee8df]
+                            px-5
+                            py-4
+                            last:border-b-0
+                            hover:bg-[#fcf9f3]
+                            transition
+                          "
+                                        >
+
+                                            {/* ORDER ID */}
+
+                                            <div>
+
+                                                <span className="text-[10px] font-semibold text-[#5d4939]">
+                                                    {order.id}
+                                                </span>
+
+                                            </div>
+
+
+                                            {/* CUSTOMER */}
+
+                                            <div className="flex items-center gap-3">
+
+                                                <div className="w-10 h-10 shrink-0 rounded-full bg-[#e8ddd0] text-[#684833] flex items-center justify-center text-[11px] font-semibold">
+                                                    {order.avatar}
+                                                </div>
+
+                                                <div>
+
+                                                    <p className="text-[12px] font-semibold text-[#3a3029]">
+                                                        {order.customer}
+                                                    </p>
+
+                                                    <p className="mt-1 text-[9px] text-[#9a9189]">
+                                                        Customer
+                                                    </p>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            {/* CATEGORY */}
+
+                                            <div>
+
+                                                <span className="text-[11px] text-[#696159]">
+                                                    {order.category}
+                                                </span>
+
+                                            </div>
+
+
+                                            {/* TOTAL */}
+
+                                            <div>
+
+                                                <span className="text-[12px] font-semibold text-[#46392f]">
+                                                    {order.total}
+                                                </span>
+
+                                            </div>
+
+
+                                            {/* STATUS */}
+
+                                            <div>
+
+                                                <StatusBadge
+                                                    status={order.status}
+                                                />
+
+                                            </div>
+
+
+                                            {/* ACTION */}
+
+                                            <div className="flex items-center justify-end gap-2">
+
+                                                {/* VIEW */}
+
+                                                <button
+                                                    type="button"
+                                                    title="View Order"
+                                                    className="
+                                flex
+                                h-8
+                                w-8
+                                items-center
+                                justify-center
+                                rounded-[6px]
+                                border
+                                border-[#ddd3c7]
+                                bg-white
+                                text-[#705039]
+                                hover:bg-[#f3ece2]
+                                transition
+                              "
+                                                >
+                                                    <EyeIcon />
+                                                </button>
+
+
+                                                {/* EDIT */}
+
+                                                <button
+                                                    type="button"
+                                                    title="Update Order"
+                                                    className="
+                                flex
+                                h-8
+                                w-8
+                                items-center
+                                justify-center
+                                rounded-[6px]
+                                border
+                                border-[#ddd3c7]
+                                bg-white
+                                text-[#705039]
+                                hover:bg-[#f3ece2]
+                                transition
+                              "
+                                                >
+                                                    <EditIcon />
+                                                </button>
+
+                                            </div>
+
                                         </div>
 
-                                        <div>
-
-                                            <p className="text-[12px] font-semibold text-[#3a3029]">
-                                                {order.customer}
-                                            </p>
-
-                                            <p className="mt-1 text-[9px] text-[#9a9189]">
-                                                Customer
-                                            </p>
-
-                                        </div>
-
-                                    </div>
-
-
-                                    {/* CATEGORY */}
-
-                                    <div>
-
-                                        <span className="text-[11px] text-[#696159]">
-                                            {order.category}
-                                        </span>
-
-                                    </div>
-
-
-                                    {/* TOTAL */}
-
-                                    <div>
-
-                                        <span className="text-[12px] font-semibold text-[#46392f]">
-                                            {order.total}
-                                        </span>
-
-                                    </div>
-
-
-                                    {/* STATUS */}
-
-                                    <div>
-
-                                        <StatusBadge
-                                            status={order.status}
-                                        />
-
-                                    </div>
-
-
-                                    {/* ACTION */}
-
-                                    <div className="flex items-center justify-start md:justify-end gap-2">
-
-                                        {/* VIEW */}
-
-                                        <button
-                                            type="button"
-                                            title="View Order"
-                                            className="
-                        flex
-                        h-8
-                        w-8
-                        items-center
-                        justify-center
-                        rounded-[6px]
-                        border
-                        border-[#ddd3c7]
-                        bg-white
-                        text-[#705039]
-                        hover:bg-[#f3ece2]
-                        transition
-                      "
-                                        >
-                                            <EyeIcon />
-                                        </button>
-
-
-                                        {/* EDIT */}
-
-                                        <button
-                                            type="button"
-                                            title="Update Order"
-                                            className="
-                        flex
-                        h-8
-                        w-8
-                        items-center
-                        justify-center
-                        rounded-[6px]
-                        border
-                        border-[#ddd3c7]
-                        bg-white
-                        text-[#705039]
-                        hover:bg-[#f3ece2]
-                        transition
-                      "
-                                        >
-                                            <EditIcon />
-                                        </button>
-
-                                    </div>
+                                    ))}
 
                                 </div>
 
-                            ))}
+                            </div>
 
 
                             {/* EMPTY STATE */}

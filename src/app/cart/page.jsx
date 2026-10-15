@@ -282,39 +282,17 @@ export default function CartPage() {
   return (
     <div className="min-h-screen bg-[#F8F1E5] relative overflow-x-hidden selection:bg-[#C8965B]/20">
       {/* Paper texture overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-25 z-0"
-        style={{
-          backgroundImage: "url('/assets/photo_free_paper_texture_425378.png')",
-          backgroundSize: "cover",
-          backgroundRepeat: "repeat",
-        }}
-      />
+ 
 
       {/* Decorative Basil Leaves (#63:4902, #63:4903) */}
       <div
         className="hidden xl:block absolute left-0 top-[280px] pointer-events-none opacity-70 z-10"
         style={{ width: "47px", height: "113px" }}
       >
-        <Image
-          src="/assets/leaf_decoration.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
+ 
       </div>
 
-      <div
-        className="hidden xl:block absolute right-0 top-[520px] pointer-events-none opacity-70 z-10"
-        style={{ width: "62px", height: "90px" }}
-      >
-        <Image
-          src="/assets/decorative_basil.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
-      </div>
+
 
       {/* Main Container (Figma 800px standard content width) */}
       <div className="relative z-10 max-w-[840px] mx-auto px-4 sm:px-6 pt-6 pb-16">

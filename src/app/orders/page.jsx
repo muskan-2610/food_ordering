@@ -189,21 +189,21 @@ const INITIAL_ORDERS = [
         name: "Margherita Pizza",
         price: 299,
         quantity: 1,
-        image: "/assets/dish_pizza.png",
+        image: "/assets/foods/pizza/01_margherita_pizza.jpg",
       },
       {
         id: "pasta-alfredo",
         name: "Pasta Alfredo",
         price: 199,
         quantity: 1,
-        image: "/assets/dish_details.png",
+        image: "/assets/foods/pasta/creamy_alfredo_fettuccine.jpg",
       },
       {
         id: "chocolate-brownie",
         name: "Chocolate Brownie",
         price: 180,
         quantity: 1,
-        image: "/assets/dessert.png",
+        image: "/assets/foods/deserts/01_chocolate_cake.jpg",
       },
     ],
   },
@@ -226,14 +226,14 @@ const INITIAL_ORDERS = [
         name: "Chilli Garlic Noodles",
         price: 249,
         quantity: 2,
-        image: "/assets/category_chinese.png",
+        image: "/assets/foods/chinese/04_Spicy_Garlic_Noodles.jpg",
       },
       {
         id: "chocolate-brownie",
         name: "Chocolate Brownie",
         price: 180,
         quantity: 1,
-        image: "/assets/dessert.png",
+        image: "/assets/foods/deserts/01_chocolate_cake.jpg",
       },
     ],
   },
@@ -256,7 +256,7 @@ const INITIAL_ORDERS = [
         name: "Margherita Pizza",
         price: 299,
         quantity: 2,
-        image: "/assets/dish_pizza.png",
+        image: "/assets/foods/pizza/01_margherita_pizza.jpg",
       },
     ],
   },
@@ -279,14 +279,14 @@ const INITIAL_ORDERS = [
         name: "Pasta Alfredo",
         price: 199,
         quantity: 1,
-        image: "/assets/dish_details.png",
+        image: "/assets/foods/pasta/creamy_alfredo_fettuccine.jpg",
       },
       {
         id: "chilli-garlic-noodles",
         name: "Chilli Garlic Noodles",
         price: 249,
         quantity: 1,
-        image: "/assets/category_chinese.png",
+        image: "/assets/foods/chinese/04_Spicy_Garlic_Noodles.jpg",
       },
     ],
   },
@@ -405,7 +405,7 @@ export default function MyOrdersPage() {
                         name: it.name,
                         price: it.price,
                         quantity: it.quantity,
-                        image: it.image || "/assets/dish_pizza.png",
+                        image: it.image || "/assets/foods/pizza/01_margherita_pizza.jpg",
                       }))
                     : [
                         {
@@ -413,7 +413,7 @@ export default function MyOrdersPage() {
                           name: "Margherita Pizza",
                           price: 299,
                           quantity: 1,
-                          image: "/assets/dish_pizza.png",
+                          image: "/assets/foods/pizza/01_margherita_pizza.jpg",
                         },
                       ],
               };
@@ -474,22 +474,12 @@ export default function MyOrdersPage() {
       {/* ── Background Paper Texture Overlay ───────────────────── */}
       <div
         className="absolute inset-0 pointer-events-none opacity-30 z-0"
-        style={{
-          backgroundImage:
-            "url('/assets/photo_free_paper_texture_425378.png')",
-          backgroundSize: "cover",
-          backgroundRepeat: "repeat",
-        }}
+
       />
 
       {/* Decorative leaf top-right */}
       <div className="hidden xl:block absolute right-6 top-28 pointer-events-none opacity-60 z-10 w-24 h-28">
-        <Image
-          src="/assets/floating_basil.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
+ 
       </div>
 
       {/* ── Toast notification banner ──────────────────────────── */}
@@ -662,22 +652,7 @@ export default function MyOrdersPage() {
               </nav>
             </div>
 
-            {/* Support Assistance Card */}
-            <div className="bg-[#FAF5E9] border border-[#E8DBCA] rounded-[20px] p-5 hidden lg:block">
-              <h4 className="font-serif font-bold text-[#172012] text-sm mb-1">
-                Need Help with an Order?
-              </h4>
-              <p className="text-xs text-[#83867C] leading-relaxed mb-3">
-                Our culinary support team is here to help with any questions or delivery updates.
-              </p>
-              <a
-                href="tel:+919876543210"
-                className="text-xs font-semibold text-[#45542E] hover:underline inline-flex items-center gap-1.5"
-              >
-                <span>Call Kitchen Desk</span>
-                <ArrowRightIcon className="w-3.5 h-3.5" />
-              </a>
-            </div>
+ 
           </aside>
 
           {/* =================================================== */}
@@ -791,7 +766,7 @@ export default function MyOrdersPage() {
                             <div className="flex items-center gap-3.5 min-w-0">
                               <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-[12px] bg-[#FAF5E9] border border-[#EDE2CE] overflow-hidden flex-shrink-0">
                                 <Image
-                                  src={item.image || "/assets/dish_pizza.png"}
+                                  src={item.image || "/assets/foods/pizza/01_margherita_pizza.jpg"}
                                   alt={item.name}
                                   fill
                                   className="object-contain p-1"
@@ -947,7 +922,7 @@ export default function MyOrdersPage() {
                       <div className="flex items-center gap-3">
                         <div className="relative w-8 h-8 rounded-lg bg-[#FAF5E9] overflow-hidden flex-shrink-0">
                           <Image
-                            src={item.image || "/assets/dish_pizza.png"}
+                            src={item.image || "/assets/foods/pizza/01_margherita_pizza.jpg"}
                             alt={item.name}
                             fill
                             className="object-contain p-0.5"

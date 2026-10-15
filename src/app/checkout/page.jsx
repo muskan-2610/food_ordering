@@ -372,12 +372,7 @@ export default function CheckoutPage() {
     <div className="min-h-screen bg-[#F8F3E9] relative overflow-x-hidden selection:bg-[#C8965B]/20">
       {/* Paper texture overlay */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-25 z-0"
-        style={{
-          backgroundImage: "url('/assets/photo_free_paper_texture_425378.png')",
-          backgroundSize: "cover",
-          backgroundRepeat: "repeat",
-        }}
+
       />
 
       {/* Decorative Basil Accents (#75:12727, #75:12731) */}
@@ -385,12 +380,7 @@ export default function CheckoutPage() {
         className="hidden xl:block absolute right-4 top-[220px] pointer-events-none opacity-70 z-10"
         style={{ width: "48px", height: "110px" }}
       >
-        <Image
-          src="/assets/floating_basil.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
+
       </div>
 
       <div

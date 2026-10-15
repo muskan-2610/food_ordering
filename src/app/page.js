@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
@@ -16,14 +17,13 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ArrowRightIcon,
-  InstagramIcon,
-  FacebookIcon,
-  YoutubeIcon,
+
 } from "@/components/ui/Icons";
 import { SpiceFlecks, DecorativeLeaf } from "@/components/ui/DecorativeElements";
 import { HOME_CATEGORIES } from "@/data/mockData";
 
 export default function HomePage() {
+  const router = useRouter();
   const [storyModalOpen, setStoryModalOpen] = useState(false);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
 
@@ -49,7 +49,7 @@ export default function HomePage() {
         <div className="absolute inset-0 z-0">
           <div className="absolute right-0 top-0 bottom-0 w-full lg:w-3/5 h-full opacity-40 lg:opacity-65 mix-blend-luminosity lg:mix-blend-normal">
             <Image
-              src="/assets/hero_food.png"
+              src="/assets/Sizzling Herb-Crusted Chicken Platter.png"
               alt="Handcrafted culinary dining"
               fill
               priority
@@ -60,7 +60,7 @@ export default function HomePage() {
 
           {/* Figma Linear Content Backdrop Gradient (#23:3069) */}
           <div
-            className="absolute inset-0 bg-gradient-to-r from-[#0A0805] via-[#0A0805]/95 via-50% to-[#0A0805]/40 lg:to-transparent z-1"
+            className="absolute inset-0 bg-gradient-to-r from-[#0A0805] via-[#0A0805]/95 via-40% to-[#0A0805]/55% lg:to-transparent z-1"
             aria-hidden="true"
           />
 
@@ -147,36 +147,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Social Icons Column (#26:281, #26:286, #26:289) */}
-            <div className="flex sm:flex-col items-center gap-3 bg-[#1C160F]/80 backdrop-blur-md border border-[#61543C]/25 p-2 rounded-full sm:rounded-2xl shadow-md">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#E5DFD2] hover:text-[#C8965B] hover:bg-[#FAF7EF]/10 transition-colors"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#E5DFD2] hover:text-[#C8965B] hover:bg-[#FAF7EF]/10 transition-colors"
-                aria-label="Facebook"
-              >
-                <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#E5DFD2] hover:text-[#C8965B] hover:bg-[#FAF7EF]/10 transition-colors"
-                aria-label="YouTube"
-              >
-                <YoutubeIcon className="w-4 h-4" />
-              </a>
-            </div>
+
 
             {/* Slider Dots Indicator (#23:3039) */}
             <div className="flex items-center gap-2.5 pt-2">
@@ -261,10 +232,9 @@ export default function HomePage() {
       {/* ========================================================
           3. FOOD CATEGORIES SECTION (#23:3127)
           ======================================================== */}
-      <section className="relative w-full py-20 lg:py-28 overflow-hidden bg-[#FBF8F1]">
+      <section className="relative w-full py-16 lg:py-24 overflow-hidden bg-[#FBF8F1]">
         {/* Subtle Decorative Leaves and Spice Flecks (#23:3128) */}
-        <DecorativeLeaf position="left" size="lg" className="-top-10 opacity-70" />
-        <DecorativeLeaf position="right" size="lg" className="bottom-10 opacity-70" />
+
         <SpiceFlecks />
 
         <Container>
@@ -331,11 +301,10 @@ export default function HomePage() {
                   <Link
                     key={cat.id}
                     href={`/menu?category=${cat.slug}`}
-                    className={`group relative flex flex-col items-center text-center p-5 rounded-[32px] transition-all duration-300 select-none ${
-                      isSelected
+                    className={`group relative flex flex-col items-center text-center p-5 rounded-[32px] transition-all duration-300 select-none ${isSelected
                         ? "bg-[#FFFDF6] border-2 border-[#AE5521] shadow-savore-lg scale-105"
                         : "bg-[#FCFAF5] border border-[#61543C]/15 shadow-savore hover:border-[#C8965B] hover:shadow-savore-lg hover:-translate-y-1.5"
-                    }`}
+                      }`}
                   >
                     {/* Circular Image Frame (#26:215) */}
                     <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden mb-4 border-2 border-[#C8965B]/30 group-hover:border-[#AE5521] bg-[#EDE2CE]/40 shadow-inner transition-colors duration-300">
@@ -406,7 +375,7 @@ export default function HomePage() {
               className="group relative rounded-3xl overflow-hidden border border-[#61543C]/30 bg-[#1C160F] p-6 sm:p-8 flex flex-col justify-end min-h-[320px] transition-all hover:border-[#C8965B]"
             >
               <Image
-                src="/assets/dish_pizza.png"
+                src="/assets/foods/pizza/07_paneer_tikka_pizza.jpg"
                 alt="Signature Artisanal Pizza"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -436,7 +405,7 @@ export default function HomePage() {
               className="group relative rounded-3xl overflow-hidden border border-[#61543C]/30 bg-[#1C160F] p-6 sm:p-8 flex flex-col justify-end min-h-[320px] transition-all hover:border-[#C8965B]"
             >
               <Image
-                src="/assets/category_chinese.png"
+                src="/assets/foods/chinese/04_Spicy_Garlic_Noodles.jpg"
                 alt="Chilli Garlic Noodles"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -501,7 +470,7 @@ export default function HomePage() {
               size="sm"
               onClick={() => {
                 setStoryModalOpen(false);
-                window.location.href = "/menu";
+                router.push("/menu");
               }}
             >
               Explore Our Menu

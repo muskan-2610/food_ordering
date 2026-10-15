@@ -48,6 +48,34 @@ const foods = [
 
 /* ================= ICONS ================= */
 
+function MenuIcon() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+        >
+            <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+function CloseIcon() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+        >
+            <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+    );
+}
+
 function SearchIcon() {
     return (
         <svg
@@ -234,6 +262,7 @@ export default function ManageFoodsPage() {
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
     const [items, setItems] = useState(foods);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const filteredFoods = items.filter((food) => {
         const matchesSearch = food.name
@@ -258,8 +287,151 @@ export default function ManageFoodsPage() {
             <div className="flex min-h-screen">
 
                 {/* =====================================================
-            SIDEBAR
-        ====================================================== */}
+                    MOBILE SIDEBAR BACKDROP & DRAWER
+                ====================================================== */}
+
+                {mobileMenuOpen && (
+                    <div
+                        className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs md:hidden"
+                        onClick={() => setMobileMenuOpen(false)}
+                    />
+                )}
+
+                <aside
+                    className={`fixed inset-y-0 left-0 z-50 w-[260px] flex flex-col bg-[#30231c] text-[#eee4d7] md:hidden transform transition-transform duration-300 ease-in-out shadow-2xl ${
+                        mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+                    }`}
+                >
+                    {/* LOGO */}
+                    <div className="px-6 pt-6 pb-6 border-b border-[#514037] flex items-center justify-between">
+                        <Link
+                            href="/"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex items-center gap-3"
+                        >
+                            <div className="w-10 h-10 rounded-full bg-[#c49a69] text-[#30231c] flex items-center justify-center">
+                                <span className="font-serif text-[19px] font-bold">
+                                    S
+                                </span>
+                            </div>
+
+                            <div>
+                                <p className="font-serif text-[19px] leading-none">
+                                    Savoré
+                                </p>
+                                <p className="mt-1.5 text-[7px] tracking-[0.17em] text-[#bcae9f]">
+                                    RESTAURANT &amp; KITCHEN
+                                </p>
+                            </div>
+                        </Link>
+
+                        <button
+                            type="button"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="p-1.5 rounded-lg text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            aria-label="Close navigation"
+                        >
+                            <CloseIcon />
+                        </button>
+                    </div>
+
+                    {/* NAVIGATION */}
+                    <nav className="flex-1 px-4 py-6 overflow-y-auto">
+                        <p className="px-3 mb-3 text-[9px] uppercase tracking-[0.18em] text-[#8f7d6d]">
+                            Main Menu
+                        </p>
+
+                        <div className="space-y-1.5">
+                            <Link
+                                href="/admin"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <DashboardIcon />
+                                Dashboard
+                            </Link>
+
+                            <Link
+                                href="/admin/admins"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <UsersIcon />
+                                Manage Admin
+                            </Link>
+
+                            <Link
+                                href="/admin/categories"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <CategoryIcon />
+                                Categories
+                            </Link>
+
+                            <Link
+                                href="/admin/foods"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] bg-[#61422f] px-3.5 py-3 text-[12px] font-semibold text-white"
+                            >
+                                <FoodIcon />
+                                Food Items
+                            </Link>
+
+                            <Link
+                                href="/admin/orders"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <OrderIcon />
+                                Orders
+                            </Link>
+                        </div>
+
+                        <p className="px-3 mt-9 mb-3 text-[9px] uppercase tracking-[0.18em] text-[#8f7d6d]">
+                            System
+                        </p>
+
+                        <div className="space-y-1.5">
+                            <Link
+                                href="#"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <SettingsIcon />
+                                Settings
+                            </Link>
+
+                            <Link
+                                href="/admin/login"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-3 rounded-[8px] px-3.5 py-3 text-[12px] text-[#cfc1b4] hover:bg-[#47342a] transition"
+                            >
+                                <LogoutIcon />
+                                Logout
+                            </Link>
+                        </div>
+                    </nav>
+
+                    {/* SIDEBAR BOTTOM */}
+                    <div className="p-5 border-t border-[#514037]">
+                        <div className="rounded-[10px] bg-[#3b2b23] p-3.5">
+                            <p className="text-[9px] text-[#9f8c7b]">
+                                Logged in as
+                            </p>
+                            <p className="mt-1 text-[12px] font-semibold text-[#eee5d9]">
+                                Admin
+                            </p>
+                            <p className="mt-1 text-[9px] text-[#9f8c7b]">
+                                admin@savore.com
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+
+                {/* =====================================================
+                    DESKTOP SIDEBAR
+                ====================================================== */}
 
                 <aside className="hidden md:flex w-[230px] lg:w-[245px] shrink-0 flex-col bg-[#30231c] text-[#eee4d7]">
 
@@ -394,22 +566,35 @@ export default function ManageFoodsPage() {
 
                     {/* HEADER */}
 
-                    <header className="h-[72px] bg-[#fffdf8] border-b border-[#e3dbcf] flex items-center justify-between px-5 sm:px-8 lg:px-10">
+                    <header className="h-[72px] bg-[#fffdf8] border-b border-[#e3dbcf] flex items-center justify-between px-4 sm:px-8 lg:px-10">
 
-                        <div>
+                        <div className="flex items-center gap-3 min-w-0">
 
-                            <p className="text-[10px] text-[#948a80]">
-                                Savoré / Admin / Food Items
-                            </p>
+                            <button
+                                type="button"
+                                onClick={() => setMobileMenuOpen(true)}
+                                aria-label="Open mobile navigation menu"
+                                className="md:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px] border border-[#d6cdc0] text-[#302821] hover:bg-[#ede5d8] transition"
+                            >
+                                <MenuIcon />
+                            </button>
 
-                            <h1 className="mt-1.5 font-serif text-[25px] leading-none text-[#302821]">
-                                Manage Food
-                            </h1>
+                            <div className="min-w-0">
+
+                                <p className="text-[10px] text-[#948a80]">
+                                    Savoré / Admin / Food Items
+                                </p>
+
+                                <h1 className="mt-1 font-serif text-[20px] sm:text-[25px] leading-none text-[#302821] truncate">
+                                    Manage Food
+                                </h1>
+
+                            </div>
 
                         </div>
 
 
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 shrink-0">
 
                             {/* SEARCH */}
 
@@ -443,19 +628,19 @@ export default function ManageFoodsPage() {
 
                     {/* PAGE BODY */}
 
-                    <div className="p-5 sm:p-8 lg:p-10">
+                    <div className="p-4 sm:p-6 lg:p-8 xl:p-10">
 
                         {/* TITLE */}
 
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 
                             <div>
 
-                                <h2 className="font-serif text-[23px] text-[#302821]">
+                                <h2 className="font-serif text-[21px] sm:text-[23px] text-[#302821]">
                                     Manage Food Items
                                 </h2>
 
-                                <p className="mt-2 text-[11px] text-[#958c84]">
+                                <p className="mt-1.5 text-[11px] text-[#958c84]">
                                     Add, edit and manage all restaurant food items.
                                 </p>
 
@@ -467,6 +652,8 @@ export default function ManageFoodsPage() {
                             <button
                                 type="button"
                                 className="
+                  w-full
+                  sm:w-auto
                   inline-flex
                   items-center
                   justify-center
@@ -523,6 +710,8 @@ export default function ManageFoodsPage() {
                                         setCategory(e.target.value)
                                     }
                                     className="
+                    w-full
+                    sm:w-[180px]
                     h-11
                     rounded-[7px]
                     border
@@ -570,6 +759,8 @@ export default function ManageFoodsPage() {
             ================================================= */}
 
                         <div className="mt-5 overflow-hidden rounded-[11px] border border-[#e1d9ce] bg-[#fffdf8]">
+                            <div className="overflow-x-auto scrollbar-thin">
+                                <div className="min-w-0 sm:min-w-[620px]">
 
                             {/* TABLE HEADER */}
 
@@ -782,6 +973,8 @@ export default function ManageFoodsPage() {
 
                             )}
 
+                                </div>
+                            </div>
                         </div>
 
 

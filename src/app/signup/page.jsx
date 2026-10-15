@@ -500,74 +500,7 @@ export default function SignupPage() {
                     </button>
 
 
-                    {/* DIVIDER */}
-                    <div className="flex items-center gap-4 my-6">
-
-                        <div className="h-px bg-[#d8cec3] flex-1" />
-
-                        <span className="text-[15px] text-[#4f4945] whitespace-nowrap">
-                            or continue with
-                        </span>
-
-                        <div className="h-px bg-[#d8cec3] flex-1" />
-
-                    </div>
-
-
-                    {/* SOCIAL BUTTONS */}
-                    <div className="grid grid-cols-2 gap-3">
-
-                        <button
-                            type="button"
-                            className="
-                h-[60px]
-                rounded-[14px]
-                border border-[#ddd8d1]
-                bg-white
-                flex items-center justify-center gap-3
-                text-[16px]
-                hover:bg-[#faf8f5]
-                transition
-              "
-                        >
-                            <span className="text-[21px] font-bold text-[#4285F4]">
-                                G
-                            </span>
-                            Google
-                        </button>
-
-
-                        <button
-                            type="button"
-                            className="
-                h-[60px]
-                rounded-[14px]
-                border border-[#ddd8d1]
-                bg-white
-                flex items-center justify-center gap-3
-                text-[16px]
-                hover:bg-[#faf8f5]
-                transition
-              "
-                        >
-                            <span
-                                className="
-                  w-[27px]
-                  h-[27px]
-                  rounded-full
-                  bg-[#1877f2]
-                  text-white
-                  flex items-center justify-center
-                  font-bold text-[20px]
-                "
-                            >
-                                f
-                            </span>
-
-                            Facebook
-                        </button>
-
-                    </div>
+   
 
 
                     {/* LOGIN LINK */}

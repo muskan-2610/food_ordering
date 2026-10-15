@@ -153,12 +153,6 @@ export default function AboutPage() {
       {/* ── Subtle Background Paper Texture (#83:11922) ────────── */}
       <div
         className="absolute inset-0 pointer-events-none opacity-35 z-0"
-        style={{
-          backgroundImage:
-            "url('/assets/photo_free_paper_texture_425378.png')",
-          backgroundSize: "cover",
-          backgroundRepeat: "repeat",
-        }}
       />
 
       {/* ========================================================= */}
@@ -189,7 +183,7 @@ export default function AboutPage() {
             >
               A Passion For{" "}
               <span
-                className="block text-[#6E3710]"
+                className="block text-[#6E3710] italic font-serif"
                 style={{ fontSize: "clamp(46px, 6.2vw, 94px)" }}
               >
                 Great Food
@@ -257,11 +251,12 @@ export default function AboutPage() {
           <div className="lg:col-span-6 xl:col-span-7 relative w-full h-[390px] sm:h-[540px] lg:h-[680px] xl:h-[720px] rounded-[32px] overflow-hidden shadow-xl border border-[#EDE2CE]">
             {/* Restaurant Interior Photography */}
             <Image
-              src="/assets/restaurant_interior.png"
+              src="/assets/02_main_restaurant_interior.png"
               alt="Savoré Restaurant Ambience"
               fill
               priority
               className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 55vw"
             />
 
             {/* Handwritten Annotation Backdrop & Badge (#83:11925) */}

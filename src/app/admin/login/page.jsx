@@ -15,7 +15,7 @@ export default function AdminLoginPage() {
         <main className="min-h-screen bg-[#f3eee4] flex items-center justify-center px-4 py-8">
 
             {/* ================= MAIN ADMIN CARD ================= */}
-            <div className="w-full max-w-[1050px] min-h-[620px] grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-[28px] border border-[#dfd2bf] bg-[#fffdf8] shadow-[0_25px_70px_rgba(70,48,28,0.12)]">
+            <div className="w-full max-w-[1050px] min-h-auto lg:min-h-[620px] grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-[20px] sm:rounded-[28px] border border-[#dfd2bf] bg-[#fffdf8] shadow-[0_25px_70px_rgba(70,48,28,0.12)]">
 
                 {/* ================= LEFT BRAND PANEL ================= */}
                 <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-[#3f2b20] p-12 text-[#fffaf1]">
@@ -108,16 +108,16 @@ export default function AdminLoginPage() {
 
 
                 {/* ================= RIGHT LOGIN PANEL ================= */}
-                <div className="flex items-center justify-center px-6 py-10 sm:px-10 lg:px-14">
+                <div className="flex items-center justify-center px-4 py-8 sm:px-10 lg:px-14">
 
                     <div className="w-full max-w-[410px]">
 
                         {/* Mobile Logo */}
-                        <div className="lg:hidden text-center mb-9">
+                        <div className="lg:hidden text-center mb-6 sm:mb-9">
 
                             <Link
                                 href="/"
-                                className="font-serif text-[48px] leading-none tracking-[-0.05em] text-[#4d2f1e]"
+                                className="font-serif text-[38px] sm:text-[48px] leading-none tracking-[-0.05em] text-[#4d2f1e]"
                             >
                                 Savoré
                             </Link>
@@ -140,11 +140,11 @@ export default function AdminLoginPage() {
 
                             </div>
 
-                            <h1 className="mt-5 font-serif text-[38px] sm:text-[42px] leading-[1] tracking-[-0.04em] text-[#251a14]">
+                            <h1 className="mt-4 sm:mt-5 font-serif text-[30px] sm:text-[42px] leading-[1.1] sm:leading-[1] tracking-[-0.04em] text-[#251a14]">
                                 Admin Login
                             </h1>
 
-                            <p className="mt-3 text-[14px] leading-[1.6] text-[#77716b]">
+                            <p className="mt-2.5 sm:mt-3 text-[13px] sm:text-[14px] leading-[1.6] text-[#77716b]">
                                 Sign in to manage your Savoré restaurant
                                 operations.
                             </p>

@@ -399,90 +399,10 @@ export default function LoginPage() {
                     </button>
 
 
-                    {/* DIVIDER */}
-                    <div className="flex items-center gap-4 my-7">
-
-                        <div className="h-px bg-[#cfc8bc] flex-1" />
-
-                        <span className="text-[16px] text-[#1f211e] whitespace-nowrap">
-                            or continue with
-                        </span>
-
-                        <div className="h-px bg-[#cfc8bc] flex-1" />
-
-                    </div>
 
 
-                    {/* SOCIAL LOGIN */}
-                    <div className="grid grid-cols-2 gap-3">
-
-                        {/* GOOGLE */}
-                        <button
-                            type="button"
-                            className="
-                h-[68px]
-                rounded-[14px]
-                border
-                border-[#d9d9d9]
-                bg-white
-                flex
-                items-center
-                justify-center
-                gap-4
-                text-[17px]
-                hover:bg-[#fafafa]
-                transition
-              "
-                        >
-
-                            <span className="text-[22px] font-bold">
-                                <span className="text-[#4285F4]">G</span>
-                            </span>
-
-                            <span>Google</span>
-
-                        </button>
 
 
-                        {/* FACEBOOK */}
-                        <button
-                            type="button"
-                            className="
-                h-[68px]
-                rounded-[14px]
-                border
-                border-[#d9d9d9]
-                bg-white
-                flex
-                items-center
-                justify-center
-                gap-4
-                text-[17px]
-                hover:bg-[#fafafa]
-                transition
-              "
-                        >
-
-                            <span className="
-                w-[29px]
-                h-[29px]
-                rounded-full
-                bg-[#1877f2]
-                text-white
-                flex
-                items-center
-                justify-center
-                text-[22px]
-                font-bold
-              ">
-                                f
-                            </span>
-
-                            <span>Facebook</span>
-
-                        </button>
-
-                    </div>
 
 
                     {/* SIGN UP */}

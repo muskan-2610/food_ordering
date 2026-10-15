@@ -23,20 +23,20 @@ function SuccessIllustration() {
 
       {/* Botanical Leaves & Curls Around Badge */}
       <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-16 h-20 opacity-80 rotate-[-18deg]">
-        <Image
+        {/* <Image
           src="/assets/leaf_decoration.png"
           alt=""
           fill
           className="object-contain"
-        />
+        /> */}
       </div>
       <div className="absolute -right-2 top-1/3 w-16 h-20 opacity-80 rotate-[28deg]">
-        <Image
+        {/* <Image
           src="/assets/floating_basil.png"
           alt=""
           fill
           className="object-contain"
-        />
+        /> */}
       </div>
 
       {/* Concentric Golden Halo */}
@@ -202,27 +202,15 @@ export default function OrderSuccessPage() {
   return (
     <div className="min-h-screen bg-[#FBF8F1] relative overflow-x-hidden selection:bg-[#C8965B]/20 flex flex-col justify-between">
       {/* ── Background Paper Texture Overlay (#132:2540) ──────── */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-40 z-0"
-        style={{
-          backgroundImage: "url('/assets/photo_free_paper_texture_425378.png')",
-          backgroundSize: "cover",
-          backgroundRepeat: "repeat",
-        }}
-      />
+ 
 
       {/* ── Decorative Food Plates & Basil around margins ────── */}
       {/* Top Right Decorative Plate (#132:2517, 280x296) */}
       <div
         className="hidden xl:block absolute right-0 top-16 pointer-events-none opacity-85 z-10"
-        style={{ width: "260px", height: "280px" }}
+        style={{ width: "360px", height: "280px" }}
       >
-        <Image
-          src="/assets/dish_pizza.png"
-          alt=""
-          fill
-          className="object-contain object-right-top"
-        />
+  
       </div>
 
       {/* Bottom Left Decorative Food Plate (#132:2518, 224x532) */}
@@ -230,12 +218,7 @@ export default function OrderSuccessPage() {
         className="hidden xl:block absolute left-0 bottom-4 pointer-events-none opacity-80 z-10"
         style={{ width: "210px", height: "460px" }}
       >
-        <Image
-          src="/assets/category_banner.png"
-          alt=""
-          fill
-          className="object-contain object-left-bottom"
-        />
+    
       </div>
 
       {/* Right side floating basil leaf (#132:2520, 108x126) */}
@@ -243,12 +226,7 @@ export default function OrderSuccessPage() {
         className="hidden lg:block absolute right-12 top-[420px] pointer-events-none opacity-70 z-10"
         style={{ width: "90px", height: "110px" }}
       >
-        <Image
-          src="/assets/floating_basil.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
+
       </div>
 
       {/* Main Content Container (Figma 1600px desktop frame centered) */}

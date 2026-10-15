@@ -165,31 +165,32 @@ export default function PaymentPage() {
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Delivery info passed from checkout
-  const [deliveryInfo, setDeliveryInfo] = useState({
-    fullName: "Muskan Kumari",
-    phoneNumber: "9876543210",
-    address: "123, Ashok Nagar, Patna",
-    pincode: "800020",
-  });
-  const [discountPercent, setDiscountPercent] = useState(0);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const savedInfo = sessionStorage.getItem("savore_delivery_info");
-      if (savedInfo) {
-        try {
-          setDeliveryInfo(JSON.parse(savedInfo));
-        } catch (e) {
-          // ignore fallback
-        }
-      }
-      const savedDiscount = sessionStorage.getItem("savore_discount");
-      if (savedDiscount) {
-        setDiscountPercent(parseInt(savedDiscount, 10) || 0);
-      }
+  // Lazy initialisers read sessionStorage once on mount (client only).
+  // This avoids a setState-in-effect pattern while producing identical behaviour.
+  const [deliveryInfo, setDeliveryInfo] = useState(() => {
+    const defaults = {
+      fullName: "Muskan Kumari",
+      phoneNumber: "9876543210",
+      address: "123, Ashok Nagar, Patna",
+      pincode: "800020",
+    };
+    if (typeof window === "undefined") return defaults;
+    try {
+      const saved = sessionStorage.getItem("savore_delivery_info");
+      return saved ? JSON.parse(saved) : defaults;
+    } catch {
+      return defaults;
     }
-  }, []);
+  });
+  const [discountPercent, setDiscountPercent] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    try {
+      const saved = sessionStorage.getItem("savore_discount");
+      return saved ? (parseInt(saved, 10) || 0) : 0;
+    } catch {
+      return 0;
+    }
+  });
 
   const deliveryFee = items.length > 0 ? 40 : 0;
   const discountAmount = Math.round((subtotal * discountPercent) / 100);
@@ -292,38 +293,21 @@ export default function PaymentPage() {
   return (
     <div className="min-h-screen bg-[#F8F3E9] relative overflow-x-hidden selection:bg-[#C8965B]/20">
       {/* Paper texture overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-25 z-0"
-        style={{
-          backgroundImage: "url('/assets/photo_free_paper_texture_425378.png')",
-          backgroundSize: "cover",
-          backgroundRepeat: "repeat",
-        }}
-      />
+
 
       {/* Decorative Basil Accents */}
       <div
         className="hidden xl:block absolute right-4 top-[220px] pointer-events-none opacity-70 z-10"
         style={{ width: "48px", height: "110px" }}
       >
-        <Image
-          src="/assets/floating_basil.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
+ 
       </div>
 
       <div
         className="hidden xl:block absolute right-4 top-[780px] pointer-events-none opacity-65 z-10"
         style={{ width: "48px", height: "140px" }}
       >
-        <Image
-          src="/assets/tomato_scene.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
+   
       </div>
 
       {/* Main Container (Figma 800px standard content width) */}

@@ -130,7 +130,7 @@ export default function GalleryPage() {
                 fontSize: "clamp(38px, 6vw, 98px)",
               }}
             >
-              Our <span className="text-[#96501F]">Restaurant</span> Gallery
+              Our <span className="text-[#96501F] italic font-serif ">Restaurant</span> Gallery
             </h1>
 
             {/* Subtitle (#108:3054, Arimo 27px) */}

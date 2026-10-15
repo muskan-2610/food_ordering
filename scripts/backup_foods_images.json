@@ -1,0 +1,90 @@
+[
+  {
+    "_id": "6ac8fad98524462ccdcb05dd",
+    "name": "Veg Fried Rice",
+    "price": 180,
+    "image": "",
+    "createdAt": "2026-10-09T14:31:53.831Z"
+  },
+  {
+    "_id": "6aca11b4aa3e94a0c099f406",
+    "name": "Paneer Tikka Pizza",
+    "slug": "paneer-tikka-pizza",
+    "category": "Pizza",
+    "price": 380,
+    "image": "/assets/dish_pizza.png",
+    "createdAt": "2026-10-10T10:21:40.625Z"
+  },
+  {
+    "_id": "6aca11b4aa3e94a0c099f408",
+    "name": "Chilli Garlic Noodles",
+    "slug": "chilli-garlic-noodles",
+    "category": "Chinese",
+    "price": 290,
+    "image": "/assets/category_chinese.png",
+    "createdAt": "2026-10-10T10:21:40.998Z"
+  },
+  {
+    "_id": "6aca11b5aa3e94a0c099f40a",
+    "name": "Creamy Alfredo Fettuccine",
+    "slug": "creamy-alfredo-fettuccine",
+    "category": "Pasta",
+    "price": 340,
+    "image": "/assets/category_banner.png",
+    "createdAt": "2026-10-10T10:21:41.346Z"
+  },
+  {
+    "_id": "6aca11b5aa3e94a0c099f40c",
+    "name": "Royal Dum Veg Biryani",
+    "slug": "royal-dum-veg-biryani",
+    "category": "Heritage Indian & Biryanis",
+    "price": 360,
+    "image": "/assets/hero_food.png",
+    "createdAt": "2026-10-10T10:21:41.730Z"
+  },
+  {
+    "_id": "6aca11b6aa3e94a0c099f40e",
+    "name": "Belgian Truffle Torte",
+    "slug": "belgian-truffle-torte",
+    "category": "Decadent Desserts",
+    "price": 240,
+    "image": "/assets/category_desserts.png",
+    "createdAt": "2026-10-10T10:21:42.116Z"
+  },
+  {
+    "_id": "6aca11b6aa3e94a0c099f410",
+    "name": "Farmhouse Truffle Burger",
+    "slug": "farmhouse-truffle-burger",
+    "category": "Gourmet Burgers",
+    "price": 310,
+    "image": "/assets/category_snacks.png",
+    "createdAt": "2026-10-10T10:21:42.521Z"
+  },
+  {
+    "_id": "6aca11b6aa3e94a0c099f411",
+    "name": "Chicken Burger",
+    "slug": "chicken-burger",
+    "category": "Gourmet Burgers",
+    "price": 199,
+    "image": "/assets/category_snacks.png",
+    "createdAt": "2026-10-10T10:21:42.804Z"
+  },
+  {
+    "_id": "6aca11b7aa3e94a0c099f413",
+    "name": "Craft Citrus Cold Brew",
+    "slug": "craft-citrus-cold-brew",
+    "category": "Craft Beverages",
+    "price": 180,
+    "image": "/assets/dish_details.png",
+    "createdAt": "2026-10-10T10:21:43.201Z"
+  },
+  {
+    "_id": "6aca11b7aa3e94a0c099f414",
+    "name": "Gulab Jamun Saffron Cheesecake",
+    "slug": "gulab-jamun-saffron-cheesecake",
+    "category": "Decadent Desserts",
+    "price": 260,
+    "image": "/assets/dessert.png",
+    "createdAt": "2026-10-10T10:21:43.462Z"
+  }
+]

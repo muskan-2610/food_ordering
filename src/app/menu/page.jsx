@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, Suspense } from "react";
+import React, { useState, useMemo, useEffect, Suspense } from "react"; // useEffect kept for data-fetch below
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
@@ -30,20 +30,15 @@ const MENU_CATEGORIES = [
 
 function MenuContent() {
   const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category") || "all";
+  const initialCategory = searchParams.get("category")?.toLowerCase() || "all";
   const initialSearch = searchParams.get("search") || "";
 
+  // selectedCategory is seeded from the URL ?category= param on mount.
+  // Subsequent navigation via category pills updates it directly.
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [dietFilter, setDietFilter] = useState("all"); // 'all' | 'veg' | 'non-veg'
   const [sortBy, setSortBy] = useState("popular"); // 'popular' | 'price-asc' | 'price-desc' | 'rating'
-
-  useEffect(() => {
-    const cat = searchParams.get("category");
-    if (cat) {
-      setSelectedCategory(cat.toLowerCase());
-    }
-  }, [searchParams]);
 
   const [dishes, setDishes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -117,38 +112,48 @@ function MenuContent() {
       {/* ========================================================
           1. MENU HEADER & HERO BANNER (#31:6865)
           ======================================================== */}
-      <section className="relative w-full bg-[#FAF7EF] border-b border-[#61543C]/15 py-12 lg:py-16 overflow-hidden">
-        {/* Subtle Decorative Elements (#23:3128) */}
-        <DecorativeLeaf position="left" size="md" className="-top-12 opacity-50" />
-        <DecorativeLeaf position="right" size="md" className="top-8 opacity-50" />
-        <SpiceFlecks />
+      <section className="relative w-full border-b border-[#61543C]/15 py-12 lg:py-16 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/assets/Rustic Italian Kitchen Flat Lay.png"
+            alt="Rustic Italian Kitchen Flat Lay"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7EF]/90 via-[#FAF7EF]/70 to-[#FAF7EF]/50 backdrop-blur-[0.5px]" />
+        </div>
 
-        <Container>
+        <SpiceFlecks className="z-10" />
+
+        <Container className="relative z-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Title and Subtitle */}
-            <div className="lg:col-span-7">
+            <div className="relative z-20 lg:col-span-7">
               {/* Overline (#31:6910) */}
-              <div className="inline-flex items-center gap-2 mb-3">
+              <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#FAF7EF]/90 backdrop-blur-xs border border-[#8F6B37]/25 shadow-xs">
                 <span className="font-sans text-[11px] sm:text-xs font-bold tracking-[0.25em] text-[#8F6B37] uppercase">
                   GOOD FOOD • GOOD PEOPLE
                 </span>
               </div>
 
               {/* Heading (#31:6911, #31:6912) */}
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#172012] leading-[1.1] mb-4">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white-600 leading-[1.1] mb-4 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
                 Explore <br />
                 Our <span className="text-[#AE5521] italic font-serif">Menu</span>
               </h1>
 
               {/* Subtitle (#31:6913) */}
-              <p className="font-sans text-base sm:text-lg text-[#61543C] max-w-lg leading-relaxed">
+              <p className="font-sans text-base sm:text-lg text-[#3E3120] max-w-lg leading-relaxed font-medium drop-shadow-[0_1px_1px_rgba(255,255,255,0.75)]">
                 A wide range of delicious cuisines made with the finest ingredients.
               </p>
             </div>
 
             {/* Right Quality Medallion Highlights (#31:6917, #31:6924, #31:6931) */}
-            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4">
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#FCFAF5] border border-[#61543C]/15 shadow-xs">
+            <div className="relative z-20 lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4">
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#FCFAF5]/95 backdrop-blur-xs border border-[#61543C]/20 shadow-xs">
                 <div className="w-12 h-12 rounded-xl bg-[#263F1B] border border-[#C8965B]/30 flex items-center justify-center shrink-0">
                   <LeafIcon className="w-6 h-6 text-[#D9BB95]" />
                 </div>

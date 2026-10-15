@@ -22,7 +22,7 @@ export default function FoodCard({
     price = 350,
     rating = 4.8,
     reviews = 124,
-    image = "/assets/dish_pizza.png",
+    image = "/assets/foods/pizza/01_margherita_pizza.jpg",
     description = "Authentic recipe crafted with fresh farm ingredients and signature spices.",
     isVeg = true,
     isBestseller = false,
