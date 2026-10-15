@@ -12,6 +12,7 @@ import {
   ChevronLeftIcon,
   ArrowRightIcon,
   LeafIcon,
+  CloseIcon,
 } from "@/components/ui/Icons";
 
 /* ── Local icon helpers ─────────────────────────────────────── */
@@ -168,17 +169,17 @@ export default function FoodDetailsClient({ slug }) {
 
   const activeFood = dbFood ? { ...food, ...dbFood, id: dbFood.id, foodId: dbFood.foodId } : food;
 
-  const [selectedImg, setSelectedImg] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
   const [qty, setQty] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
   const [added, setAdded] = useState(false);
 
-  // Resets image-gallery index, quantity picker, and add-to-cart
+  // Resets zoom state, quantity picker, and add-to-cart
   // confirmation state when navigating between food detail pages (slug change).
   const [prevSlug, setPrevSlug] = useState(slug);
   if (prevSlug !== slug) {
     setPrevSlug(slug);
-    setSelectedImg(0);
+    setIsZoomed(false);
     setQty(1);
     setAdded(false);
   }
@@ -252,42 +253,23 @@ export default function FoodDetailsClient({ slug }) {
           {/* === Two-column grid === */}
           <div className="flex flex-col lg:flex-row gap-8">
 
-            {/* ── LEFT: Product gallery (Figma 429×462) ── */}
+            {/* ── LEFT: Product image container (Figma 429×462) ── */}
             <div className="relative flex-shrink-0 w-full lg:w-[429px]">
               {/* Main image */}
               <div className="relative w-full rounded-[9px] overflow-hidden shadow-lg bg-[#EDE2CE]/50"
                 style={{ aspectRatio: "429/462" }}>
-                <Image src={gallery[selectedImg]} alt={food.name} fill priority
+                <Image src={primaryImg} alt={food.name} fill priority
                   className="object-cover transition-all duration-500"
                   sizes="(max-width:1024px) 100vw, 429px" />
                 {/* Bottom vignette */}
                 <div className="absolute inset-0 pointer-events-none"
                   style={{ background: "linear-gradient(to top,rgba(0,0,0,0.2) 0%,transparent 50%)" }} />
                 {/* Expand button — Figma: right:13 top:13, 30×30, rgba(59,37,27,.72) */}
-                <button type="button" aria-label="Expand image"
-                  className="absolute z-10 flex items-center justify-center rounded-full text-white transition-colors hover:bg-[rgba(59,37,27,0.9)]"
+                <button type="button" onClick={() => setIsZoomed(true)} aria-label="Expand image"
+                  className="absolute z-10 flex items-center justify-center rounded-full text-white transition-colors hover:bg-[rgba(59,37,27,0.9)] cursor-pointer"
                   style={{ top: "13px", right: "13px", width: "30px", height: "30px", background: "rgba(59,37,27,0.72)" }}>
                   <MaximizeIcon className="w-3.5 h-3.5" />
                 </button>
-              </div>
-
-              {/* Thumbnails — Figma: left:9 top:55, column, gap:4 */}
-              <div className="absolute flex flex-col gap-1 z-10"
-                style={{ left: "9px", top: "55px" }}>
-                {gallery.map((img, idx) => (
-                  <button key={idx} type="button" onClick={() => setSelectedImg(idx)}
-                    aria-label={"View image " + (idx + 1)}
-                    className={"relative overflow-hidden transition-all duration-200 border-2 " + (
-                      selectedImg === idx
-                        ? "border-white shadow-md scale-[1.04] ring-2 ring-[#A17B40] ring-offset-1"
-                        : "border-[#C7AF7C] opacity-75 hover:opacity-100"
-                    )}
-                    style={{ width: "82px", height: "85px", borderRadius: "13px", background: "#A17B40", padding: "3px" }}>
-                    <div className="relative w-full h-full overflow-hidden" style={{ borderRadius: "10px" }}>
-                      <Image src={img} alt="" fill className="object-cover" sizes="82px" />
-                    </div>
-                  </button>
-                ))}
               </div>
             </div>
 
@@ -533,6 +515,39 @@ export default function FoodDetailsClient({ slug }) {
           </div>
         </div>
       </section>
+
+      {/* Fullscreen Zoom Modal */}
+      {isZoomed && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setIsZoomed(false)}
+        >
+          <div
+            className="relative max-w-4xl max-h-[90vh] w-full h-[80vh] flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsZoomed(false)}
+              aria-label="Close fullscreen image"
+              className="absolute -top-12 right-0 p-2 text-white hover:text-[#C8965B] transition-colors cursor-pointer"
+            >
+              <CloseIcon className="w-6 h-6" />
+            </button>
+            <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl bg-black/40">
+              <Image
+                src={primaryImg}
+                alt={food.name}
+                fill
+                className="object-contain"
+                sizes="90vw"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
